@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Inside Spotify’s hit tracks of 2023</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="pres_v3_files/libs/clipboard/clipboard.min.js"></script>
+<script src="pres_v3_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="pres_v3_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="pres_v3_files/libs/quarto-html/popper.min.js"></script>
+<script src="pres_v3_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="pres_v3_files/libs/quarto-html/anchor.min.js"></script>
+<link href="pres_v3_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="pres_v3_files/libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="pres_v3_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="pres_v3_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="pres_v3_files/libs/bootstrap/bootstrap-bb462d781dde1847d9e3ccf7736099dd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="pres_v3_files/libs/quarto-contrib/intersection-observer-polyfill-1.0.0/intersection-observer.js"></script>
+<script src="pres_v3_files/libs/quarto-contrib/scrollama-3.2.0/scrollama.min.js"></script>
+<script src="pres_v3_files/libs/quarto-contrib/closeread-0.1.0/closeread.js"></script>
+<link href="pres_v3_files/libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+
+<script src="pres_v3_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+<script src="pres_v3_files/libs/plotly-binding-4.12.0/plotly.js"></script>
+
+<script src="pres_v3_files/libs/typedarray-0.1/typedarray.min.js"></script>
+
+<script src="pres_v3_files/libs/jquery-3.5.1/jquery.min.js"></script>
+
+<link href="pres_v3_files/libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+
+<script src="pres_v3_files/libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+
+<link href="pres_v3_files/libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+
+<script src="pres_v3_files/libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+<meta cr-debug-mode="false">
+<meta cr-remove-header-space="false">
+
+
+<link rel="stylesheet" href="_extensions/qmd-lab/closeread/closeread.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-full">
+
+<main class="content column-page" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Inside Spotify’s hit tracks of 2023</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<style>
+#progress-bar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  height: 4px !important;
+  width: 0% !important;
+  background: #FF2D78 !important;
+  z-index: 9999 !important;
+  transition: width 0.1s ease !important;
+}
+
+
+#now-playing {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  background: #111111 !important;
+  border-top: 1px solid #333333 !important;
+  padding: 10px 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  z-index: 9998 !important;
+  font-family: Arial, sans-serif !important;
+  height: 80px !important;
+}
+
+#now-playing-album {
+  width: 54px !important;
+  height: 54px !important;
+  background: linear-gradient(135deg, #1DB954, #191414) !important;
+  border-radius: 4px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 24px !important;
+  flex-shrink: 0 !important;
+}
+
+#now-playing-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  min-width: 220px !important;
+}
+
+#now-playing-text {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+
+#now-playing-title {
+  color: white !important;
+  font-size: 14px !important;
+  font-weight: bold !important;
+}
+
+#now-playing-artist {
+  color: #b3b3b3 !important;
+  font-size: 12px !important;
+}
+
+#now-playing-heart {
+  color: #FF2D78 !important;
+  font-size: 18px !important;
+  margin-left: 12px !important;
+  cursor: pointer !important;
+}
+
+#now-playing-center {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 8px !important;
+  max-width: 500px !important;
+  margin: 0 40px !important;
+}
+
+#now-playing-controls {
+  display: flex !important;
+  gap: 20px !important;
+  color: white !important;
+  font-size: 20px !important;
+  align-items: center !important;
+}
+
+#now-playing-bar-container {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#now-playing-time-start {
+  color: #b3b3b3 !important;
+  font-size: 11px !important;
+  min-width: 35px !important;
+  text-align: right !important;
+}
+
+#now-playing-time-end {
+  color: #b3b3b3 !important;
+  font-size: 11px !important;
+  min-width: 35px !important;
+}
+
+#now-playing-track {
+  flex: 1 !important;
+  height: 5px !important;
+  background: #535353 !important;
+  border-radius: 3px !important;
+  position: relative !important;
+  cursor: pointer !important;
+}
+
+#now-playing-fill {
+  height: 100% !important;
+  background: #FF2D78 !important;
+  border-radius: 3px !important;
+  width: 0% !important;
+  transition: width 0.1s ease !important;
+}
+
+#now-playing-right {
+  min-width: 150px !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+}
+
+.eq-container {
+  display: flex !important;
+  align-items: flex-end !important;
+  gap: 3px !important;
+  height: 30px !important;
+  padding: 0 8px !important;
+}
+
+.eq-bar-small {
+  width: 5px !important;
+  background: #1DB954 !important;
+  border-radius: 2px 2px 0 0 !important;
+  animation: eqBounce 0.8s ease-in-out infinite !important;
+}
+
+#eqs1 { height: 60%; animation-delay: 0s !important; }
+#eqs2 { height: 90%; animation-delay: 0.2s !important; }
+#eqs3 { height: 40%; animation-delay: 0.4s !important; }
+#eqs4 { height: 75%; animation-delay: 0.1s !important; }
+
+@keyframes eqBounce {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.3); }
+}
+
+.spotify-cover,
+.spotify-finale {
+  min-height: calc(100vh - 80px);
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,0,255,0.16), transparent 34%),
+    radial-gradient(circle at 85% 70%, rgba(64,224,208,0.14), transparent 38%),
+    #050505;
+  color: white;
+  padding: clamp(42px, 8vw, 120px);
+  padding-bottom: max(130px, 12vh);
+}
+
+.spotify-cover::before,
+.spotify-finale::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.spotify-cover-kicker {
+  position: relative;
+  z-index: 1;
+  color: #40E0D0;
+  font-size: clamp(0.78rem, 1.2vw, 1rem);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.spotify-cover-title,
+.spotify-finale-title {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0;
+  color: white !important;
+  font-size: clamp(3rem, 8vw, 7.5rem);
+  line-height: 0.95;
+  font-weight: 900;
+}
+
+.spotify-cover-title span,
+.spotify-finale-title span {
+  color: #FF00FF;
+}
+
+.spotify-cover-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+  margin: 32px 0 0;
+  color: white;
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  line-height: 1.65;
+}
+
+.spotify-cover-names {
+  position: relative;
+  z-index: 1;
+  margin-top: 42px;
+  color: #FFD966;
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.spotify-cover-accent {
+  position: relative;
+  z-index: 1;
+  width: min(420px, 70vw);
+  height: 7px;
+  margin-top: 24px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #FF00FF, #FF7F50, #FFD966, #40E0D0, #4D96FF);
+  box-shadow: 0 0 28px rgba(255,0,255,0.38);
+}
+
+.spotify-finale {
+  align-items: center;
+  text-align: center;
+}
+
+.spotify-finale-title {
+  font-size: clamp(3.5rem, 9vw, 8rem);
+}
+
+.spotify-finale-image {
+  position: relative;
+  z-index: 1;
+  width: min(390px, 70vw);
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin: 28px auto 22px;
+  border-radius: 6px;
+  border: 2px solid rgba(255,255,255,0.15);
+  box-shadow:
+    0 0 0 6px rgba(64,224,208,0.08),
+    0 25px 80px rgba(255,0,255,0.25);
+}
+
+.spotify-finale-quote {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: white;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-style: italic;
+}
+
+.spotify-finale-quote strong {
+  color: #40E0D0;
+  font-style: normal;
+}
+
+.spotify-cover > *,
+.spotify-finale > * {
+  animation: coverEnter 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.spotify-cover > *:nth-child(2),
+.spotify-finale > *:nth-child(2) { animation-delay: 0.12s; }
+.spotify-cover > *:nth-child(3),
+.spotify-finale > *:nth-child(3) { animation-delay: 0.24s; }
+.spotify-cover > *:nth-child(4),
+.spotify-finale > *:nth-child(4) { animation-delay: 0.36s; }
+.spotify-cover > *:nth-child(5) { animation-delay: 0.48s; }
+
+@keyframes coverEnter {
+  from { opacity: 0; transform: translateY(34px); filter: blur(7px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #050505;
+}
+
+body {
+  background: #050505 !important;
+}
+
+.js-transitions .transition-title,
+.js-transitions .transition-text,
+.js-transitions .transition-graph {
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+
+.transition-title {
+  position: relative;
+  transform-origin: left center;
+}
+
+.js-transitions .transition-title {
+  transform: translateY(34px);
+  filter: blur(5px);
+  transition:
+    opacity 0.85s ease,
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.85s ease;
+}
+
+.transition-title::after {
+  content: "";
+  display: block;
+  width: min(170px, 45vw);
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #FF00FF, #40E0D0, #FFD966);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.9s ease 0.2s;
+}
+
+.transition-title.is-visible::after {
+  transform: scaleX(1);
+}
+
+.js-transitions .transition-text {
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.transition-graph {
+  border-radius: 6px;
+  transform-origin: center center;
+}
+
+.js-transitions .transition-graph {
+  transform: translateY(42px) scale(0.965);
+  filter: saturate(0.7) brightness(0.7);
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1s ease,
+    box-shadow 1s ease;
+}
+
+.transition-title.is-visible,
+.transition-text.is-visible,
+.transition-graph.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: none;
+}
+
+.transition-graph.is-visible {
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.08),
+    0 18px 60px rgba(255,0,255,0.12),
+    0 0 45px rgba(64,224,208,0.08);
+}
+
+.js-transitions .transition-text.from-left {
+  transform: translateX(-28px);
+}
+
+.js-transitions .transition-text.from-right {
+  transform: translateX(28px);
+}
+
+.transition-text.from-left.is-visible,
+.transition-text.from-right.is-visible {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .transition-title,
+  .transition-text,
+  .transition-graph,
+  .transition-title::after {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
+
+/*  fix text visibility */
+.cr-section p,
+.level2 p,
+.level3 p,
+main > p {
+  color: #ffffff !important;
+  opacity: 1 !important;
+} 
+
+.transition-text {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* .js-transitions .transition-text {
+  opacity: 1 !important;
+  transform: none !important;
+} */
+
+body, html, main, .content {
+  background-color: #0d0d0d !important;
+}
+
+.quarto-container {
+  background-color: #0d0d0d !important;
+}
+
+
+.cell-output-display {
+  border-radius: 8px !important;
+  border: 1px solid #2a2a2a !important;
+  padding: 8px !important;
+  background-color: #111111 !important;
+}
+
+h1, h2, h3 {
+  color: #1DB954 !important;
+}
+
+h1.title {
+  display: none !important;
+}
+
+</style>
+<div id="progress-bar"></div>
+
+<div id="now-playing">
+  <div id="now-playing-left">
+    <div id="now-playing-album">
+      <div class="eq-container">
+        <div class="eq-bar-small" id="eqs1"></div>
+        <div class="eq-bar-small" id="eqs2"></div>
+        <div class="eq-bar-small" id="eqs3"></div>
+        <div class="eq-bar-small" id="eqs4"></div>
+      </div>
+    </div>
+    <div id="now-playing-text">
+      <div id="now-playing-title">Spotify's Top Tracks of 2023</div>
+      <div id="now-playing-artist">Dianna Roblero and Diya Patel</div>
+    </div>
+    <div id="now-playing-heart">♥</div>
+  </div>
+  <div id="now-playing-center">
+    <div id="now-playing-controls">⏮ ⏸ ⏭</div>
+    <div id="now-playing-bar-container">
+      <span id="now-playing-time-start">0:00</span>
+      <div id="now-playing-track">
+        <div id="now-playing-fill"></div>
+      </div>
+      <span id="now-playing-time-end">4:23</span>
+    </div>
+  </div>
+  <div id="now-playing-right">
+    <img src="https://storage.googleapis.com/pr-newsroom-wp/1/2018/11/Spotify_Logo_RGB_Green.png" style="height: 22px; object-fit: contain;">
+  </div>
+</div>
+
+<script>
+const sections = [
+  { title: "Inside Spotify's Hit Tracks of 2023",       artist: "Diya Patel & Dianna Roblero" },
+  { title: "How Danceable Are the Most Popular Genres?", artist: "Dianna Roblero & Diya Patel" },
+  { title: "The Audio Fingerprint of Popular Genres",    artist: "Dianna Roblero & Diya Patel" },
+  { title: "Does Danceability Make You Popular?",        artist: "Dianna Roblero & Diya Patel" },
+  { title: "Who Dominates Popular Music?",               artist: "Dianna Roblero & Diya Patel" },
+  { title: "Which Genres Climb the Ladder?",             artist: "Dianna Roblero & Diya Patel" },
+  { title: "Genre Share by Popularity Tier",             artist: "Dianna Roblero & Diya Patel" },
+  { title: "The Mega-Hit Landscape",                     artist: "Dianna Roblero & Diya Patel" },
+  { title: "Do Hits Sound Different From Non-Hits?",     artist: "Dianna Roblero & Diya Patel" },
+  { title: "What Correlates With Popularity?",           artist: "Dianna Roblero & Diya Patel" },
+  { title: "Are Hits Getting Shorter?",                  artist: "Dianna Roblero & Diya Patel" },
+  { title: "Who Dominates the Mega-Hits?",               artist: "Dianna Roblero & Diya Patel" },
+  { title: "Thank You",                                  artist: "Diya Patel & Dianna Roblero" },
+];
+
+window.addEventListener('scroll', function() {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = (scrollTop / docHeight) * 100;
+
+  document.getElementById('progress-bar').style.width = progress + '%';
+  document.getElementById('now-playing-fill').style.width = progress + '%';
+
+  const totalSecs = 263;
+  const elapsed = Math.floor((progress / 100) * totalSecs);
+  const mins = Math.floor(elapsed / 60);
+  const secs = elapsed % 60;
+  document.getElementById('now-playing-time-start').textContent =
+    mins + ':' + (secs < 10 ? '0' : '') + secs;
+
+  const idx = Math.min(Math.floor((progress / 100) * sections.length), sections.length - 1);
+  document.getElementById('now-playing-title').textContent = sections[idx].title;
+  document.getElementById('now-playing-artist').textContent = sections[idx].artist;
+});
+
+document.documentElement.classList.add('js-transitions');
+
+function setupSpotifyTransitions() {
+  const titles = document.querySelectorAll('h1, h2, h3');
+  const textBlocks = document.querySelectorAll(
+    '.cr-section > p, main > p, .level2 > p, .level3 > p'
+  );
+  const graphs = document.querySelectorAll(
+    '.cell-output-display, figure, .quarto-figure'
+  );
+  titles.forEach((el) => el.classList.add('transition-title'));
+  textBlocks.forEach((el, i) => {
+    el.classList.add('transition-text');
+    el.classList.add(i % 2 === 0 ? 'from-left' : 'from-right');
+  });
+  graphs.forEach((el) => el.classList.add('transition-graph'));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.transition-title, .transition-text, .transition-graph')
+    .forEach((el) => observer.observe(el));
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupSpotifyTransitions);
+} else {
+  setupSpotifyTransitions();
+}
+</script>
+<section class="spotify-cover">
+  <div class="spotify-cover-kicker">STAT 363 · The Final Dance</div>
+  <h1 class="spotify-cover-title">Inside Spotify's <span>hit tracks</span> of 2023</h1>
+  <p class="spotify-cover-copy">
+    What did it take to be popular on Spotify in 2023? We analyzed 114,000 tracks
+    across various genres — and filtered down to the ones that actually made it.
+    Popularity scores above 70, real play counts, real listeners. This is what
+    the most popular music on Spotify actually sounds like.
+  </p>
+  <div class="spotify-cover-names">Diya Patel &amp; Dianna Roblero</div>
+  <div class="spotify-cover-accent"></div>
+</section>
+<section id="act-1-what-do-popular-genres-sound-like" class="level2">
+<h2 class="anchored" data-anchor-id="act-1-what-do-popular-genres-sound-like">Act 1 — What Do Popular Genres Sound Like?</h2>
+<div class="cr-section cr-column-screen sidebar-left">
+<div class="narrative-col">
+<div class="trigger new-trigger" data-focus-on="cr-ridgeline">
+<div class="narrative">
+<p>Not all music is created equal. Even genres defined by emotion have surprisingly high danceability.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-ridgeline">
+<div class="narrative">
+<p>A surprisingly high proportion of Chill and Sad tracks score high on danceability — genres you’d expect to be slow and somber. Even music made for melancholy moments is built to move. On Spotify in 2023, danceability seemed to cut across every mood.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-parallel">
+<div class="narrative">
+<p>But danceability alone doesn’t tell the full story. Each genre has a distinct audio fingerprint.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-parallel">
+<div class="narrative">
+<p>Chill has a split personality — high danceability but low energy and valence. Just engaging enough to keep you hooked, just calm enough to never make you turn it off.</p>
+</div>
+</div>
+</div>
+<div class="sticky-col">
+<div class="sticky-col-stack">
+<div id="cr-ridgeline" class="sticky">
+<div class="cell">
+<div class="cell-output cell-output-stderr">
+<pre><code>Picking joint bandwidth of 0.0301</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="pres_v3_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="cr-parallel" class="sticky">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="pres_v3_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="act-2-what-makes-a-hit" class="level2">
+<h2 class="anchored" data-anchor-id="act-2-what-makes-a-hit">Act 2 — What Makes a Hit?</h2>
+<p>One would think that high danceability might make a song more popular — the more you vibe to a song, the more you want to keep listening.</p>
+<div class="cr-section cr-column-screen sidebar-left">
+<div class="narrative-col">
+<div class="trigger new-trigger" data-focus-on="cr-scatter">
+<div class="narrative">
+<p>Does being danceable actually make you popular?</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-scatter">
+<div class="narrative">
+<p>Each bubble is one track. The further right it sits, the more danceable it is. The higher it sits, the more popular.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-scatter">
+<div class="narrative">
+<p>K-Pop dominates the top right corner — high danceability, high popularity, consistently. Most tracks hit a ceiling between 70 and 80 regardless of danceability.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-scatter">
+<div class="narrative">
+<p>The biggest outlier is a Chill track with low danceability but the highest popularity score of all. Proof that the formula isn’t absolute.</p>
+</div>
+</div>
+</div>
+<div class="sticky-col">
+<div class="sticky-col-stack">
+<div id="cr-scatter" class="sticky">
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-0648440a6ed460d3696b" style="width:100%;height:487px;"></div>
+<script type="application/json" data-for="htmlwidget-0648440a6ed460d3696b">{"x":{"visdat":{"3e7845332fee":["function () ","plotlyVisDat"]},"cur_data":"3e7845332fee","attrs":{"3e7845332fee":{"x":{},"y":{},"mode":"markers","marker":{"size":10,"opacity":0.80000000000000004},"text":{},"hoverinfo":"text","color":{},"colors":["#FF6B6B","#FFD93D","#4D96FF","#C77DFF","#F4845F","#6BCB77"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"title":{"text":"Does Danceability Make You Popular?","font":{"color":"white","size":18}},"xaxis":{"domain":[0,1],"automargin":true,"title":"Danceability →","color":"white","gridcolor":"#2a2a2a"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Popularity →","color":"white","gridcolor":"#2a2a2a"},"paper_bgcolor":"#0d1117","plot_bgcolor":"#0d1117","legend":{"font":{"color":"white"},"bgcolor":"#2a2a2a"},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[0.45600000000000002,0.60299999999999998,0.81299999999999994,0.55000000000000004,0.65600000000000003,0.65500000000000003,0.71899999999999997,0.44500000000000001,0.753,0.81299999999999994,0.81299999999999994,0.66700000000000004,0.75800000000000001,0.748,0.84499999999999997,0.752,0.71099999999999997,0.71899999999999997,0.64900000000000002,0.51700000000000002,0.748,0.66700000000000004,0.69099999999999995,0.82999999999999996,0.54000000000000004,0.79000000000000004,0.86299999999999999,0.70599999999999996,0.56599999999999995,0.64700000000000002,0.67100000000000004,0.79200000000000004,0.44500000000000001,0.94199999999999995,0.76800000000000002,0.71599999999999997,0.53700000000000003],"y":[75,74,74,71,83,71,71,93,76,76,74,76,79,73,79,71,75,74,71,72,72,72,71,72,77,75,75,75,71,71,71,71,74,71,73,71,71],"mode":"markers","marker":{"color":"rgba(77,150,255,1)","size":10,"opacity":0.80000000000000004,"line":{"color":"rgba(77,150,255,1)"}},"text":["Track: double take <br>Artist: dhruv <br>Genre: chill <br>Popularity: 75 <br>Danceability: 0.46 <br>Energy: 0.44 <br>Valence: 0.21","Track: Again <br>Artist: Shiloh Dynasty;Timmies <br>Genre: chill <br>Popularity: 74 <br>Danceability: 0.6 <br>Energy: 0.2 <br>Valence: 0.71","Track: At My Worst <br>Artist: Pink Sweat$ <br>Genre: chill <br>Popularity: 74 <br>Danceability: 0.81 <br>Energy: 0.42 <br>Valence: 0.67","Track: You Broke My Heart Again <br>Artist: Teqkoi;Aiko <br>Genre: chill <br>Popularity: 71 <br>Danceability: 0.55 <br>Energy: 0.14 <br>Valence: 0.22","Track: double take <br>Artist: dhruv <br>Genre: chill <br>Popularity: 83 <br>Danceability: 0.66 <br>Energy: 0.44 <br>Valence: 0.2","Track: Eternal Youth <br>Artist: RŮDE <br>Genre: chill <br>Popularity: 71 <br>Danceability: 0.66 <br>Energy: 0.49 <br>Valence: 0.05","Track: tonight <br>Artist: demxntia <br>Genre: chill <br>Popularity: 71 <br>Danceability: 0.72 <br>Energy: 0.63 <br>Valence: 0.4","Track: Another Love <br>Artist: Tom Odell <br>Genre: chill <br>Popularity: 93 <br>Danceability: 0.44 <br>Energy: 0.54 <br>Valence: 0.13","Track: Losing Interest <br>Artist: itssvd;Shiloh Dynasty <br>Genre: chill <br>Popularity: 76 <br>Danceability: 0.75 <br>Energy: 0.36 <br>Valence: 0.51","Track: At My Worst <br>Artist: Pink Sweat$ <br>Genre: chill <br>Popularity: 76 <br>Danceability: 0.81 <br>Energy: 0.42 <br>Valence: 0.67","Track: Coming for You (feat. A1 x J1) <br>Artist: SwitchOTR;A1 x J1 <br>Genre: chill <br>Popularity: 74 <br>Danceability: 0.81 <br>Energy: 0.48 <br>Valence: 0.84","Track: Happier Than Ever <br>Artist: ASTN <br>Genre: chill <br>Popularity: 76 <br>Danceability: 0.67 <br>Energy: 0.46 <br>Valence: 0.27","Track: NVMD <br>Artist: Denise Julia <br>Genre: chill <br>Popularity: 79 <br>Danceability: 0.76 <br>Energy: 0.67 <br>Valence: 0.42","Track: like i need u <br>Artist: keshi <br>Genre: chill <br>Popularity: 73 <br>Danceability: 0.75 <br>Energy: 0.47 <br>Valence: 0.41","Track: Hex <br>Artist: 80purppp <br>Genre: chill <br>Popularity: 79 <br>Danceability: 0.84 <br>Energy: 0.4 <br>Valence: 0.48","Track: I'll Keep You Safe <br>Artist: sagun;Shiloh Dynasty <br>Genre: chill <br>Popularity: 71 <br>Danceability: 0.75 <br>Energy: 0.06 <br>Valence: 0.46","Track: beside you <br>Artist: keshi <br>Genre: chill <br>Popularity: 75 <br>Danceability: 0.71 <br>Energy: 0.75 <br>Valence: 0.85","Track: Falling for U <br>Artist: Peachy!;mxmtoon <br>Genre: chill <br>Popularity: 74 <br>Danceability: 0.72 <br>Energy: 0.36 <br>Valence: 0.41","Track: SOMEBODY <br>Artist: keshi <br>Genre: chill <br>Popularity: 71 <br>Danceability: 0.65 <br>Energy: 0.46 <br>Valence: 0.49","Track: 2 soon <br>Artist: keshi <br>Genre: chill <br>Popularity: 72 <br>Danceability: 0.52 <br>Energy: 0.66 <br>Valence: 0.15","Track: The Loser <br>Artist: Verzache <br>Genre: chill <br>Popularity: 72 <br>Danceability: 0.75 <br>Energy: 0.3 <br>Valence: 0.11","Track: The Last Goodbye (feat. Bettye LaVette) <br>Artist: ODESZA;Bettye LaVette <br>Genre: chill <br>Popularity: 72 <br>Danceability: 0.67 <br>Energy: 0.92 <br>Valence: 0.15","Track: drunk <br>Artist: keshi <br>Genre: chill <br>Popularity: 71 <br>Danceability: 0.69 <br>Energy: 0.39 <br>Valence: 0.31","Track: Broken <br>Artist: Lund <br>Genre: chill <br>Popularity: 72 <br>Danceability: 0.83 <br>Energy: 0.58 <br>Valence: 0.15","Track: Next Up - S4-E2, Pt. 1 <br>Artist: JBee;Mixtape Madness <br>Genre: chill <br>Popularity: 77 <br>Danceability: 0.54 <br>Energy: 0.58 <br>Valence: 0.52","Track: Another Love - Tiësto Remix <br>Artist: Tom Odell;Tiësto <br>Genre: chill <br>Popularity: 75 <br>Danceability: 0.79 <br>Energy: 0.76 <br>Valence: 0.47","Track: 4am <br>Artist: JBee <br>Genre: chill <br>Popularity: 75 <br>Danceability: 0.86 <br>Energy: 0.48 <br>Valence: 0.62","Track: Night Away (Dance) (feat. Tion Wayne) <br>Artist: A1 x J1;Tion Wayne <br>Genre: chill <br>Popularity: 75 <br>Danceability: 0.71 <br>Energy: 0.55 <br>Valence: 0.84","Track: Resonance <br>Artist: Home <br>Genre: chill <br>Popularity: 71 <br>Danceability: 0.57 <br>Energy: 0.74 <br>Valence: 0.42","Track: Shouldn't Be <br>Artist: Luke Chiang <br>Genre: chill <br>Popularity: 71 <br>Danceability: 0.65 <br>Energy: 0.29 <br>Valence: 0.32","Track: Moonlight Shawty <br>Artist: Fatboibari;Shiloh <br>Genre: chill <br>Popularity: 71 <br>Danceability: 0.67 <br>Energy: 0.18 <br>Valence: 0.13","Track: Cherry Blossoms <br>Artist: Shady Moon <br>Genre: chill <br>Popularity: 71 <br>Danceability: 0.79 <br>Energy: 0.35 <br>Valence: 0.46","Track: Heal <br>Artist: Tom Odell <br>Genre: chill <br>Popularity: 74 <br>Danceability: 0.44 <br>Energy: 0.18 <br>Valence: 0.12","Track: Champagne Shots <br>Artist: Sainte <br>Genre: chill <br>Popularity: 71 <br>Danceability: 0.94 <br>Energy: 0.44 <br>Valence: 0.92","Track: Alone With You <br>Artist: Arz <br>Genre: chill <br>Popularity: 73 <br>Danceability: 0.77 <br>Energy: 0.37 <br>Valence: 0.4","Track: Latest Trends <br>Artist: A1 x J1 <br>Genre: chill <br>Popularity: 71 <br>Danceability: 0.72 <br>Energy: 0.51 <br>Valence: 0.8","Track: Two Weeks <br>Artist: Grizzly Bear <br>Genre: chill <br>Popularity: 71 <br>Danceability: 0.54 <br>Energy: 0.71 <br>Valence: 0.7"],"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text"],"type":"scatter","name":"chill","textfont":{"color":"rgba(77,150,255,1)"},"error_y":{"color":"rgba(77,150,255,1)"},"error_x":{"color":"rgba(77,150,255,1)"},"line":{"color":"rgba(77,150,255,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.17899999999999999,0.498,0.65600000000000003,0.498,0.61299999999999999,0.45500000000000002,0.54500000000000004,0.65300000000000002,0.185,0.39800000000000002,0.45900000000000002,0.30499999999999999,0.28499999999999998,0.61099999999999999,0.64400000000000002,0.49199999999999999,0.70099999999999996,0.57699999999999996,0.215,0.40400000000000003,0.27100000000000002,0.64000000000000001,0.57999999999999996,0.376,0.41999999999999998,0.52100000000000002,0.49099999999999999],"y":[76,72,75,74,72,71,71,76,71,76,71,73,71,75,75,72,73,74,73,75,71,75,72,71,71,71,71],"mode":"markers","marker":{"color":"rgba(244,132,95,1)","size":10,"opacity":0.80000000000000004,"line":{"color":"rgba(244,132,95,1)"}},"text":["Track: The Kill <br>Artist: Thirty Seconds To Mars <br>Genre: grunge <br>Popularity: 76 <br>Danceability: 0.18 <br>Energy: 0.91 <br>Valence: 0.29","Track: I Hate Everything About You <br>Artist: Three Days Grace <br>Genre: grunge <br>Popularity: 72 <br>Danceability: 0.5 <br>Energy: 0.83 <br>Valence: 0.45","Track: Bodies <br>Artist: Drowning Pool <br>Genre: grunge <br>Popularity: 75 <br>Danceability: 0.66 <br>Energy: 0.93 <br>Valence: 0.54","Track: I Hate Everything About You <br>Artist: Three Days Grace <br>Genre: grunge <br>Popularity: 74 <br>Danceability: 0.5 <br>Energy: 0.83 <br>Valence: 0.45","Track: Runaway Train (2022 Remaster) <br>Artist: Soul Asylum <br>Genre: grunge <br>Popularity: 72 <br>Danceability: 0.61 <br>Energy: 0.72 <br>Valence: 0.56","Track: Someday <br>Artist: Nickelback <br>Genre: grunge <br>Popularity: 71 <br>Danceability: 0.46 <br>Energy: 0.86 <br>Valence: 0.6","Track: Through Glass <br>Artist: Stone Sour <br>Genre: grunge <br>Popularity: 71 <br>Danceability: 0.54 <br>Energy: 0.75 <br>Valence: 0.43","Track: Smooth Criminal <br>Artist: Alien Ant Farm <br>Genre: grunge <br>Popularity: 76 <br>Danceability: 0.65 <br>Energy: 0.96 <br>Valence: 0.87","Track: Riot <br>Artist: Three Days Grace <br>Genre: grunge <br>Popularity: 71 <br>Danceability: 0.18 <br>Energy: 0.95 <br>Valence: 0.32","Track: My Hero <br>Artist: Foo Fighters <br>Genre: grunge <br>Popularity: 76 <br>Danceability: 0.4 <br>Energy: 0.93 <br>Valence: 0.31","Track: Higher <br>Artist: Creed <br>Genre: grunge <br>Popularity: 71 <br>Danceability: 0.46 <br>Energy: 0.83 <br>Valence: 0.43","Track: Would? (2022 Remaster) <br>Artist: Alice In Chains <br>Genre: grunge <br>Popularity: 73 <br>Danceability: 0.3 <br>Energy: 0.83 <br>Valence: 0.59","Track: Jeremy <br>Artist: Pearl Jam <br>Genre: grunge <br>Popularity: 71 <br>Danceability: 0.28 <br>Energy: 0.85 <br>Valence: 0.29","Track: Fake It <br>Artist: Seether <br>Genre: grunge <br>Popularity: 75 <br>Danceability: 0.61 <br>Energy: 0.95 <br>Valence: 0.61","Track: Paralyzer <br>Artist: Finger Eleven <br>Genre: grunge <br>Popularity: 75 <br>Danceability: 0.64 <br>Energy: 0.94 <br>Valence: 0.86","Track: Headstrong <br>Artist: Trapt <br>Genre: grunge <br>Popularity: 72 <br>Danceability: 0.49 <br>Energy: 0.9 <br>Valence: 0.53","Track: One Headlight <br>Artist: The Wallflowers <br>Genre: grunge <br>Popularity: 73 <br>Danceability: 0.7 <br>Energy: 0.54 <br>Valence: 0.75","Track: All My Life <br>Artist: Foo Fighters <br>Genre: grunge <br>Popularity: 74 <br>Danceability: 0.58 <br>Energy: 0.6 <br>Valence: 0.64","Track: Interstate Love Song - 2019 Remaster <br>Artist: Stone Temple Pilots <br>Genre: grunge <br>Popularity: 73 <br>Danceability: 0.22 <br>Energy: 0.93 <br>Valence: 0.49","Track: Bullet With Butterfly Wings - Remastered 2012 <br>Artist: The Smashing Pumpkins <br>Genre: grunge <br>Popularity: 75 <br>Danceability: 0.4 <br>Energy: 0.72 <br>Valence: 0.48","Track: Rooster (2022 Remaster) <br>Artist: Alice In Chains <br>Genre: grunge <br>Popularity: 71 <br>Danceability: 0.27 <br>Energy: 0.55 <br>Valence: 0.2","Track: Semi-Charmed Life <br>Artist: Third Eye Blind <br>Genre: grunge <br>Popularity: 75 <br>Danceability: 0.64 <br>Energy: 0.86 <br>Valence: 0.7","Track: She Hates Me <br>Artist: Puddle Of Mudd <br>Genre: grunge <br>Popularity: 72 <br>Danceability: 0.58 <br>Energy: 0.75 <br>Valence: 0.58","Track: Times Like These <br>Artist: Foo Fighters <br>Genre: grunge <br>Popularity: 71 <br>Danceability: 0.38 <br>Energy: 0.91 <br>Valence: 0.27","Track: Push <br>Artist: Matchbox Twenty <br>Genre: grunge <br>Popularity: 71 <br>Danceability: 0.42 <br>Energy: 0.67 <br>Valence: 0.48","Track: 3AM <br>Artist: Matchbox Twenty <br>Genre: grunge <br>Popularity: 71 <br>Danceability: 0.52 <br>Energy: 0.67 <br>Valence: 0.54","Track: Santa Monica <br>Artist: Everclear <br>Genre: grunge <br>Popularity: 71 <br>Danceability: 0.49 <br>Energy: 0.94 <br>Valence: 0.39"],"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text"],"type":"scatter","name":"grunge","textfont":{"color":"rgba(244,132,95,1)"},"error_y":{"color":"rgba(244,132,95,1)"},"error_x":{"color":"rgba(244,132,95,1)"},"line":{"color":"rgba(244,132,95,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.59999999999999998,0.57699999999999996,0.751,0.60899999999999999,0.53400000000000003,0.56999999999999995,0.54000000000000004,0.58999999999999997,0.48299999999999998,0.47499999999999998,0.52400000000000002,0.32300000000000001,0.30199999999999999,0.65700000000000003,0.53400000000000003,0.60299999999999998,0.63200000000000001,0.57199999999999995],"y":[71,88,73,74,79,73,74,74,74,76,75,72,72,73,75,77,74,72],"mode":"markers","marker":{"color":"rgba(107,203,119,1)","size":10,"opacity":0.80000000000000004,"line":{"color":"rgba(107,203,119,1)"}},"text":["Track: Gul <br>Artist: Anuv Jain <br>Genre: indian <br>Popularity: 71 <br>Danceability: 0.6 <br>Energy: 0.29 <br>Valence: 0.34","Track: Kesariya (From \"Brahmastra\") <br>Artist: Pritam;Arijit Singh;Amitabh Bhattacharya <br>Genre: indian <br>Popularity: 88 <br>Danceability: 0.58 <br>Energy: 0.57 <br>Valence: 0.44","Track: Doobey (From \"Gehraiyaan\") <br>Artist: OAFF;Savera;Lothika;Kausar Munir <br>Genre: indian <br>Popularity: 73 <br>Danceability: 0.75 <br>Energy: 0.67 <br>Valence: 0.36","Track: Tum Se Hi <br>Artist: Pritam;Mohit Chauhan <br>Genre: indian <br>Popularity: 74 <br>Danceability: 0.61 <br>Energy: 0.54 <br>Valence: 0.61","Track: Deva Deva (From \"Brahmastra\") <br>Artist: Pritam;Arijit Singh;Amitabh Bhattacharya;Jonita Gandhi <br>Genre: indian <br>Popularity: 79 <br>Danceability: 0.53 <br>Energy: 0.72 <br>Valence: 0.44","Track: Kalank (Title Track) <br>Artist: Pritam;Arijit Singh <br>Genre: indian <br>Popularity: 73 <br>Danceability: 0.57 <br>Energy: 0.55 <br>Valence: 0.44","Track: Rasiya (From \"Brahmastra\") <br>Artist: Pritam;Shreya Ghoshal;TUSHAR JOSHI <br>Genre: indian <br>Popularity: 74 <br>Danceability: 0.54 <br>Energy: 0.8 <br>Valence: 0.64","Track: Kabira <br>Artist: Pritam;Tochi Raina;Rekha Bhardwaj <br>Genre: indian <br>Popularity: 74 <br>Danceability: 0.59 <br>Energy: 0.56 <br>Valence: 0.19","Track: Shayad <br>Artist: Pritam;Arijit Singh <br>Genre: indian <br>Popularity: 74 <br>Danceability: 0.48 <br>Energy: 0.47 <br>Valence: 0.32","Track: Baarishein <br>Artist: Anuv Jain <br>Genre: indian <br>Popularity: 76 <br>Danceability: 0.48 <br>Energy: 0.12 <br>Valence: 0.19","Track: Rangisari (From \"Jugjugg Jeeyo\") <br>Artist: Kanishk Seth;Kavita Seth <br>Genre: indian <br>Popularity: 75 <br>Danceability: 0.52 <br>Energy: 0.76 <br>Valence: 0.32","Track: Saibo - Lofi Flip <br>Artist: VIBIE <br>Genre: indian <br>Popularity: 72 <br>Danceability: 0.32 <br>Energy: 0.35 <br>Valence: 0.2","Track: Subhanallah <br>Artist: Pritam;Sreeram;Shilpa Rao <br>Genre: indian <br>Popularity: 72 <br>Danceability: 0.3 <br>Energy: 0.49 <br>Valence: 0.46","Track: Raabta <br>Artist: Pritam;Arijit Singh <br>Genre: indian <br>Popularity: 73 <br>Danceability: 0.66 <br>Energy: 0.58 <br>Valence: 0.32","Track: Khairiyat <br>Artist: Pritam;Arijit Singh <br>Genre: indian <br>Popularity: 75 <br>Danceability: 0.53 <br>Energy: 0.48 <br>Valence: 0.29","Track: Ranjha (From \"Shershaah\") <br>Artist: Jasleen Royal;B Praak;Romy;Anvita Dutt <br>Genre: indian <br>Popularity: 77 <br>Danceability: 0.6 <br>Energy: 0.57 <br>Valence: 0.24","Track: Dance Ka Bhoot (From \"Brahmastra\") <br>Artist: Pritam;Arijit Singh;Amitabh Bhattacharya <br>Genre: indian <br>Popularity: 74 <br>Danceability: 0.63 <br>Energy: 0.93 <br>Valence: 0.58","Track: Hum Nashe Mein Toh Nahin (From \"Bhool Bhulaiyaa 2\") <br>Artist: Pritam;Arijit Singh;Tulsi Kumar <br>Genre: indian <br>Popularity: 72 <br>Danceability: 0.57 <br>Energy: 0.74 <br>Valence: 0.78"],"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text"],"type":"scatter","name":"indian","textfont":{"color":"rgba(107,203,119,1)"},"error_y":{"color":"rgba(107,203,119,1)"},"error_x":{"color":"rgba(107,203,119,1)"},"line":{"color":"rgba(107,203,119,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.56200000000000006,0.82599999999999996,0.73799999999999999,0.752,0.64500000000000002,0.80400000000000005,0.78900000000000003,0.56599999999999995,0.746,0.40100000000000002,0.79400000000000004,0.91800000000000004,0.64700000000000002,0.81299999999999994,0.55700000000000005,0.81299999999999994,0.66100000000000003,0.42899999999999999,0.63700000000000001,0.67100000000000004,0.72399999999999998,0.55900000000000005,0.79400000000000004,0.70199999999999996,0.56200000000000006,0.75900000000000001,0.71999999999999997,0.75900000000000001,0.68000000000000005,0.77200000000000002,0.68899999999999995,0.86299999999999999,0.69299999999999995,0.55800000000000005,0.69899999999999995,0.81299999999999994,0.58399999999999996,0.65800000000000003,0.63300000000000001,0.65900000000000003,0.53900000000000003,0.73799999999999999,0.77900000000000003,0.76500000000000001,0.66100000000000003,0.73299999999999998,0.78600000000000003,0.73199999999999998,0.439,0.56399999999999995,0.58299999999999996,0.63300000000000001,0.64700000000000002,0.70299999999999996,0.311,0.874,0.73699999999999999,0.58299999999999996,0.71899999999999997,0.65800000000000003,0.70599999999999996,0.81799999999999995,0.48799999999999999,0.60599999999999998,0.58099999999999996,0.78300000000000003,0.81200000000000006,0.75900000000000001,0.80800000000000005,0.47499999999999998,0.73999999999999999,0.59899999999999998,0.57899999999999996,0.53100000000000003,0.60099999999999998,0.50800000000000001,0.47799999999999998,0.52200000000000002,0.60199999999999998,0.626,0.72699999999999998,0.66400000000000003,0.57399999999999995,0.65700000000000003,0.64100000000000001,0.42199999999999999,0.745,0.755,0.68899999999999995,0.61199999999999999,0.61299999999999999,0.54700000000000004,0.77000000000000002,0.59299999999999997,0.64300000000000002,0.70899999999999996,0.50800000000000001,0.56000000000000005,0.55000000000000004,0.65900000000000003,0.67400000000000004,0.80600000000000005,0.67600000000000005,0.70699999999999996,0.626,0.82799999999999996,0.80900000000000005,0.85599999999999998,0.64400000000000002,0.93500000000000005,0.621,0.77900000000000003,0.77500000000000002,0.70999999999999996,0.82299999999999995,0.55600000000000005,0.58399999999999996,0.72099999999999997,0.78300000000000003,0.63400000000000001,0.69699999999999995,0.74399999999999999,0.81999999999999995,0.67300000000000004,0.57099999999999995,0.63,0.65000000000000002,0.76600000000000001,0.73699999999999999,0.73799999999999999,0.58999999999999997,0.39000000000000001,0.63700000000000001,0.78500000000000003,0.56999999999999995,0.751,0.78600000000000003,0.84599999999999997,0.64500000000000002,0.749,0.90200000000000002,0.81999999999999995,0.746,0.61499999999999999,0.53600000000000003,0.65300000000000002,0.70199999999999996,0.78100000000000003,0.68799999999999994,0.72699999999999998,0.78200000000000003,0.75600000000000001,0.89200000000000002,0.41199999999999998,0.60899999999999999,0.90400000000000003,0.66600000000000004,0.81200000000000006,0.76700000000000002,0.52300000000000002,0.59899999999999998,0.75,0.70799999999999996,0.78600000000000003,0.55500000000000005,0.66600000000000004,0.78100000000000003,0.85699999999999998,0.71399999999999997,0.59399999999999997,0.83999999999999997,0.70999999999999996,0.60499999999999998,0.56599999999999995,0.75,0.79200000000000004,0.75,0.77800000000000002,0.753,0.75900000000000001,0.67700000000000005,0.873,0.72199999999999998,0.66000000000000003,0.88200000000000001],"y":[73,78,83,73,80,73,77,79,85,72,85,82,80,75,76,87,76,80,78,71,84,85,83,80,72,83,74,78,88,86,74,83,78,73,71,73,75,73,78,74,76,71,76,80,77,75,77,77,78,76,75,74,72,85,72,78,73,74,74,72,75,74,75,72,80,77,82,76,78,78,76,73,73,72,76,72,71,71,75,72,74,75,75,76,72,73,71,80,76,72,72,71,72,71,71,78,75,72,71,71,72,71,73,74,77,79,74,71,75,78,75,77,78,73,71,82,74,75,74,71,76,74,73,73,71,71,71,78,72,73,71,75,71,74,78,73,74,72,73,74,79,74,73,79,77,74,73,71,72,74,71,72,74,75,71,76,71,71,73,72,72,74,72,71,74,72,75,73,71,74,71,77,71,73,72,74,71,73,73,71,74,74,73,72,77],"mode":"markers","marker":{"color":"rgba(255,217,61,1)","size":10,"opacity":0.80000000000000004,"line":{"color":"rgba(255,217,61,1)"}},"text":["Track: Agar Tum Saath Ho <br>Artist: Alka Yagnik;Arijit Singh <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.56 <br>Energy: 0.52 <br>Valence: 0.42","Track: MONEY <br>Artist: LISA <br>Genre: k-pop <br>Popularity: 78 <br>Danceability: 0.83 <br>Energy: 0.55 <br>Valence: 0.4","Track: Rush Hour (Feat. j-hope of BTS) <br>Artist: Crush;j-hope <br>Genre: k-pop <br>Popularity: 83 <br>Danceability: 0.74 <br>Energy: 0.71 <br>Valence: 0.74","Track: SOLO <br>Artist: JENNIE <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.75 <br>Energy: 0.64 <br>Valence: 0.39","Track: Boy With Luv (feat. Halsey) <br>Artist: BTS;Halsey <br>Genre: k-pop <br>Popularity: 80 <br>Danceability: 0.64 <br>Energy: 0.86 <br>Valence: 0.8","Track: LALISA <br>Artist: LISA <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.8 <br>Energy: 0.65 <br>Valence: 0.85","Track: Mayakkama Kalakkama (From \"Thiruchitrambalam\") <br>Artist: Dhanush;Anirudh Ravichander <br>Genre: k-pop <br>Popularity: 77 <br>Danceability: 0.79 <br>Energy: 0.54 <br>Valence: 0.88","Track: Life Goes On <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 79 <br>Danceability: 0.57 <br>Energy: 0.72 <br>Valence: 0.45","Track: Dynamite <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 85 <br>Danceability: 0.75 <br>Energy: 0.76 <br>Valence: 0.74","Track: Humnava Mere <br>Artist: Jubin Nautiyal;Rocky - Shiv <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.4 <br>Energy: 0.55 <br>Valence: 0.36","Track: Pink Venom <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 85 <br>Danceability: 0.79 <br>Energy: 0.72 <br>Valence: 0.69","Track: Typa Girl <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 82 <br>Danceability: 0.92 <br>Energy: 0.58 <br>Valence: 0.52","Track: Hard to Love <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 80 <br>Danceability: 0.65 <br>Energy: 0.72 <br>Valence: 0.44","Track: How You Like That <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 75 <br>Danceability: 0.81 <br>Energy: 0.79 <br>Valence: 0.33","Track: FAKE LOVE <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 76 <br>Danceability: 0.56 <br>Energy: 0.72 <br>Valence: 0.34","Track: Shut Down <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 87 <br>Danceability: 0.81 <br>Energy: 0.66 <br>Valence: 0.65","Track: Thaai Kelavi (From \"Thiruchitrambalam\") <br>Artist: Dhanush;Anirudh Ravichander <br>Genre: k-pop <br>Popularity: 76 <br>Danceability: 0.66 <br>Energy: 0.92 <br>Valence: 0.49","Track: Megham Karukatha (From \"Thiruchitrambalam\") <br>Artist: Dhanush;Anirudh Ravichander <br>Genre: k-pop <br>Popularity: 80 <br>Danceability: 0.43 <br>Energy: 0.61 <br>Valence: 0.74","Track: Euphoria <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 78 <br>Danceability: 0.64 <br>Energy: 0.8 <br>Valence: 0.57","Track: DDU-DU DDU-DU <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.67 <br>Energy: 0.86 <br>Valence: 0.39","Track: Run BTS <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 84 <br>Danceability: 0.72 <br>Energy: 0.82 <br>Valence: 0.7","Track: Yet To Come <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 85 <br>Danceability: 0.56 <br>Energy: 0.88 <br>Valence: 0.68","Track: Pink Venom <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 83 <br>Danceability: 0.79 <br>Energy: 0.72 <br>Valence: 0.69","Track: Permission to Dance <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 80 <br>Danceability: 0.7 <br>Energy: 0.74 <br>Valence: 0.65","Track: Agar Tum Saath Ho (From \"Tamasha\") <br>Artist: Alka Yagnik;Arijit Singh <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.56 <br>Energy: 0.52 <br>Valence: 0.42","Track: Butter <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 83 <br>Danceability: 0.76 <br>Energy: 0.46 <br>Valence: 0.7","Track: Kanja Poovu Kannala (From \"Viruman\") <br>Artist: Yuvan Shankar Raja;Sid Sriram <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.72 <br>Energy: 0.69 <br>Valence: 0.52","Track: Butter <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 78 <br>Danceability: 0.76 <br>Energy: 0.46 <br>Valence: 0.7","Track: After LIKE <br>Artist: IVE <br>Genre: k-pop <br>Popularity: 88 <br>Danceability: 0.68 <br>Energy: 0.92 <br>Valence: 0.8","Track: Talk that Talk <br>Artist: TWICE <br>Genre: k-pop <br>Popularity: 86 <br>Danceability: 0.77 <br>Energy: 0.91 <br>Valence: 0.78","Track: Love Shot <br>Artist: EXO <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.69 <br>Energy: 0.68 <br>Valence: 0.34","Track: FEARLESS <br>Artist: LE SSERAFIM <br>Genre: k-pop <br>Popularity: 83 <br>Danceability: 0.86 <br>Energy: 0.62 <br>Valence: 0.43","Track: Tally <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 78 <br>Danceability: 0.69 <br>Energy: 0.61 <br>Valence: 0.45","Track: Stay With Me <br>Artist: CHANYEOL;Punch <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.56 <br>Energy: 0.53 <br>Valence: 0.2","Track: Pretty Savage <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.7 <br>Energy: 0.59 <br>Valence: 0.35","Track: Shut Down <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.81 <br>Energy: 0.66 <br>Valence: 0.65","Track: Blood Sweat & Tears <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 75 <br>Danceability: 0.58 <br>Energy: 0.88 <br>Valence: 0.6","Track: Lovesick Girls <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.66 <br>Energy: 0.73 <br>Valence: 0.41","Track: For Youth <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 78 <br>Danceability: 0.63 <br>Energy: 0.51 <br>Valence: 0.29","Track: Some <br>Artist: BOL4 <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.66 <br>Energy: 0.8 <br>Valence: 0.78","Track: Spring Day <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 76 <br>Danceability: 0.54 <br>Energy: 0.85 <br>Valence: 0.46","Track: Kill This Love <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.74 <br>Energy: 0.86 <br>Valence: 0.58","Track: Filter <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 76 <br>Danceability: 0.78 <br>Energy: 0.76 <br>Valence: 0.86","Track: HOT <br>Artist: SEVENTEEN <br>Genre: k-pop <br>Popularity: 80 <br>Danceability: 0.76 <br>Energy: 0.78 <br>Valence: 0.64","Track: BOOMBAYAH <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 77 <br>Danceability: 0.66 <br>Energy: 0.84 <br>Valence: 0.4","Track: IDOL <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 75 <br>Danceability: 0.73 <br>Energy: 0.86 <br>Valence: 0.42","Track: As If It's Your Last <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 77 <br>Danceability: 0.79 <br>Energy: 0.85 <br>Valence: 0.46","Track: Yeah Yeah Yeah <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 77 <br>Danceability: 0.73 <br>Energy: 0.56 <br>Valence: 0.65","Track: The Happiest Girl <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 78 <br>Danceability: 0.44 <br>Energy: 0.35 <br>Valence: 0.55","Track: Ready For Love <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 76 <br>Danceability: 0.56 <br>Energy: 0.68 <br>Valence: 0.55","Track: Pied Piper <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 75 <br>Danceability: 0.58 <br>Energy: 0.71 <br>Valence: 0.78","Track: HOME <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.63 <br>Energy: 0.8 <br>Valence: 0.53","Track: Gone <br>Artist: ROSÉ <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.65 <br>Energy: 0.38 <br>Valence: 0.65","Track: LOVE DIVE <br>Artist: IVE <br>Genre: k-pop <br>Popularity: 85 <br>Danceability: 0.7 <br>Energy: 0.71 <br>Valence: 0.54","Track: On The Ground <br>Artist: ROSÉ <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.31 <br>Energy: 0.61 <br>Valence: 0.29","Track: ZOOM <br>Artist: Jessi <br>Genre: k-pop <br>Popularity: 78 <br>Danceability: 0.87 <br>Energy: 0.6 <br>Valence: 0.46","Track: Way Back Home (feat. Conor Maynard) - Sam Feldt Edit <br>Artist: SHAUN;Conor Maynard;Sam Feldt <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.74 <br>Energy: 0.75 <br>Valence: 0.45","Track: ON <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.58 <br>Energy: 0.82 <br>Valence: 0.44","Track: Black Swan <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.72 <br>Energy: 0.76 <br>Valence: 0.49","Track: Maria <br>Artist: Hwa Sa <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.66 <br>Energy: 0.75 <br>Valence: 0.44","Track: PLAYING WITH FIRE <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 75 <br>Danceability: 0.71 <br>Energy: 0.76 <br>Valence: 0.68","Track: WHISTLE <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.82 <br>Energy: 0.72 <br>Valence: 0.61","Track: Yours <br>Artist: JIN <br>Genre: k-pop <br>Popularity: 75 <br>Danceability: 0.49 <br>Energy: 0.43 <br>Valence: 0.16","Track: MIC Drop (Steve Aoki Remix) - Full Length Edition <br>Artist: BTS;Steve Aoki <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.61 <br>Energy: 0.85 <br>Valence: 0.54","Track: MANIAC <br>Artist: Stray Kids <br>Genre: k-pop <br>Popularity: 80 <br>Danceability: 0.58 <br>Energy: 0.8 <br>Valence: 0.71","Track: MORE <br>Artist: j-hope <br>Genre: k-pop <br>Popularity: 77 <br>Danceability: 0.78 <br>Energy: 0.72 <br>Valence: 0.31","Track: CASE 143 <br>Artist: Stray Kids <br>Genre: k-pop <br>Popularity: 82 <br>Danceability: 0.81 <br>Energy: 0.89 <br>Valence: 0.69","Track: LOCO <br>Artist: ITZY <br>Genre: k-pop <br>Popularity: 76 <br>Danceability: 0.76 <br>Energy: 0.89 <br>Valence: 0.49","Track: The Feels <br>Artist: TWICE <br>Genre: k-pop <br>Popularity: 78 <br>Danceability: 0.81 <br>Energy: 0.9 <br>Valence: 0.92","Track: Good Boy Gone Bad <br>Artist: TOMORROW X TOGETHER <br>Genre: k-pop <br>Popularity: 78 <br>Danceability: 0.48 <br>Energy: 0.7 <br>Valence: 0.55","Track: CHEERS <br>Artist: SEVENTEEN <br>Genre: k-pop <br>Popularity: 76 <br>Danceability: 0.74 <br>Energy: 0.85 <br>Valence: 0.88","Track: DNA <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.6 <br>Energy: 0.78 <br>Valence: 0.7","Track: Mikrokosmos <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.58 <br>Energy: 0.86 <br>Valence: 0.48","Track: Magic Shop <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.53 <br>Energy: 0.66 <br>Valence: 0.28","Track: Thunderous <br>Artist: Stray Kids <br>Genre: k-pop <br>Popularity: 76 <br>Danceability: 0.6 <br>Energy: 0.79 <br>Valence: 0.79","Track: Epiphany <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.51 <br>Energy: 0.56 <br>Valence: 0.33","Track: I Need U <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.48 <br>Energy: 0.88 <br>Valence: 0.71","Track: We are Bulletproof : the Eternal <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.52 <br>Energy: 0.57 <br>Valence: 0.18","Track: Born Singer <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 75 <br>Danceability: 0.6 <br>Energy: 0.84 <br>Valence: 0.68","Track: Burning Up (Fire) <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.63 <br>Energy: 0.71 <br>Valence: 0.53","Track: Gangnam Style (강남스타일) <br>Artist: PSY <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.73 <br>Energy: 0.94 <br>Valence: 0.75","Track: Psycho <br>Artist: Red Velvet <br>Genre: k-pop <br>Popularity: 75 <br>Danceability: 0.66 <br>Energy: 0.67 <br>Valence: 0.41","Track: What is Love <br>Artist: TWICE <br>Genre: k-pop <br>Popularity: 75 <br>Danceability: 0.57 <br>Energy: 0.91 <br>Valence: 0.57","Track: I CAN'T STOP ME <br>Artist: TWICE <br>Genre: k-pop <br>Popularity: 76 <br>Danceability: 0.66 <br>Energy: 0.88 <br>Valence: 0.77","Track: Anti-Romantic <br>Artist: TOMORROW X TOGETHER <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.64 <br>Energy: 0.49 <br>Valence: 0.21","Track: Serendipity - Full Length Edition <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.42 <br>Energy: 0.58 <br>Valence: 0.23","Track: Way Back Home <br>Artist: SHAUN <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.74 <br>Energy: 0.74 <br>Valence: 0.56","Track: TOMBOY <br>Artist: (G)I-DLE <br>Genre: k-pop <br>Popularity: 80 <br>Danceability: 0.76 <br>Energy: 0.87 <br>Valence: 0.64","Track: God’s Menu <br>Artist: Stray Kids <br>Genre: k-pop <br>Popularity: 76 <br>Danceability: 0.69 <br>Energy: 0.77 <br>Valence: 0.48","Track: dimple <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.61 <br>Energy: 0.84 <br>Valence: 0.65","Track: Save Me <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.61 <br>Energy: 0.82 <br>Valence: 0.54","Track: Blue & Grey <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.55 <br>Energy: 0.6 <br>Valence: 0.36","Track: Airplane pt.2 <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.77 <br>Energy: 0.82 <br>Valence: 0.87","Track: Not Today <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.59 <br>Energy: 0.94 <br>Valence: 0.67","Track: Louder than bombs <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.64 <br>Energy: 0.67 <br>Valence: 0.48","Track: _WORLD <br>Artist: SEVENTEEN <br>Genre: k-pop <br>Popularity: 78 <br>Danceability: 0.71 <br>Energy: 0.81 <br>Valence: 0.79","Track: Yet To Come (Hyundai Ver.) <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 75 <br>Danceability: 0.51 <br>Energy: 0.84 <br>Valence: 0.44","Track: 00:00 (Zero O’Clock) <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.56 <br>Energy: 0.55 <br>Valence: 0.2","Track: Friends <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.55 <br>Energy: 0.75 <br>Valence: 0.65","Track: Mmmh <br>Artist: KAI <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.66 <br>Energy: 0.72 <br>Valence: 0.3","Track: My Time <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.67 <br>Energy: 0.64 <br>Valence: 0.66","Track: LOVE SCENARIO <br>Artist: iKON <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.81 <br>Energy: 0.71 <br>Valence: 0.75","Track: eight(Prod.&Feat. SUGA of BTS) <br>Artist: IU;SUGA <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.68 <br>Energy: 0.87 <br>Valence: 0.59","Track: Red Lights (Bang Chan, Hyunjin) <br>Artist: Stray Kids <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.71 <br>Energy: 0.74 <br>Valence: 0.34","Track: TASTE (Lee Know, Hyunjin, Felix) <br>Artist: Stray Kids <br>Genre: k-pop <br>Popularity: 77 <br>Danceability: 0.63 <br>Energy: 0.62 <br>Valence: 0.12","Track: ELEVEN <br>Artist: IVE <br>Genre: k-pop <br>Popularity: 79 <br>Danceability: 0.83 <br>Energy: 0.73 <br>Valence: 0.59","Track: WANNABE <br>Artist: ITZY <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.81 <br>Energy: 0.91 <br>Valence: 0.64","Track: Go Go <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.86 <br>Energy: 0.62 <br>Valence: 0.76","Track: LO$ER=LO♡ER <br>Artist: TOMORROW X TOGETHER <br>Genre: k-pop <br>Popularity: 75 <br>Danceability: 0.64 <br>Energy: 0.87 <br>Valence: 0.69","Track: SNEAKERS <br>Artist: ITZY <br>Genre: k-pop <br>Popularity: 78 <br>Danceability: 0.94 <br>Energy: 0.85 <br>Valence: 0.55","Track: Rock with you <br>Artist: SEVENTEEN <br>Genre: k-pop <br>Popularity: 75 <br>Danceability: 0.62 <br>Energy: 0.82 <br>Valence: 0.69","Track: Sour Grapes <br>Artist: LE SSERAFIM <br>Genre: k-pop <br>Popularity: 77 <br>Danceability: 0.78 <br>Energy: 0.8 <br>Valence: 0.72","Track: New thing (Prod. ZICO) (Feat. Homies) <br>Artist: ZICO;HOMIES <br>Genre: k-pop <br>Popularity: 78 <br>Danceability: 0.78 <br>Energy: 0.86 <br>Valence: 0.66","Track: Blue Hour <br>Artist: TOMORROW X TOGETHER <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.71 <br>Energy: 0.82 <br>Valence: 0.75","Track: ZOO <br>Artist: TAEYONG;JENO;HENDERY;YANGYANG;GISELLE <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.82 <br>Energy: 0.92 <br>Valence: 0.63","Track: DICE <br>Artist: NMIXX <br>Genre: k-pop <br>Popularity: 82 <br>Danceability: 0.56 <br>Energy: 0.8 <br>Valence: 0.63","Track: 0X1=LOVESONG (I Know I Love You) feat. Seori <br>Artist: TOMORROW X TOGETHER <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.58 <br>Energy: 0.84 <br>Valence: 0.48","Track: 3RACHA (Bang Chan, Changbin, HAN) <br>Artist: Stray Kids <br>Genre: k-pop <br>Popularity: 75 <br>Danceability: 0.72 <br>Energy: 0.86 <br>Valence: 0.63","Track: MORE <br>Artist: j-hope <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.78 <br>Energy: 0.72 <br>Valence: 0.31","Track: After School <br>Artist: Weeekly <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.63 <br>Energy: 0.93 <br>Valence: 0.74","Track: FANCY <br>Artist: TWICE <br>Genre: k-pop <br>Popularity: 76 <br>Danceability: 0.7 <br>Energy: 0.87 <br>Valence: 0.78","Track: CHILL <br>Artist: Stray Kids <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.74 <br>Energy: 0.92 <br>Valence: 0.52","Track: Back Door <br>Artist: Stray Kids <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.82 <br>Energy: 0.84 <br>Valence: 0.65","Track: = (Equal Sign) <br>Artist: j-hope <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.67 <br>Energy: 0.75 <br>Valence: 0.71","Track: The Truth Untold (feat. Steve Aoki) <br>Artist: BTS;Steve Aoki <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.57 <br>Energy: 0.42 <br>Valence: 0.17","Track: STAY <br>Artist: BLACKPINK <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.63 <br>Energy: 0.43 <br>Valence: 0.34","Track: Silver Spoon <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.65 <br>Energy: 0.88 <br>Valence: 0.54","Track: 28 Reasons <br>Artist: SEULGI <br>Genre: k-pop <br>Popularity: 78 <br>Danceability: 0.77 <br>Energy: 0.65 <br>Valence: 0.49","Track: Like <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.74 <br>Energy: 0.72 <br>Valence: 0.78","Track: LILAC <br>Artist: IU <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.74 <br>Energy: 0.89 <br>Valence: 0.75","Track: Love Me Like That <br>Artist: Sam Kim <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.59 <br>Energy: 0.29 <br>Valence: 0.46","Track: O.O <br>Artist: NMIXX <br>Genre: k-pop <br>Popularity: 75 <br>Danceability: 0.39 <br>Energy: 0.77 <br>Valence: 0.28","Track: Love Maze <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.64 <br>Energy: 0.88 <br>Valence: 0.76","Track: WA DA DA <br>Artist: Kep1er <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.78 <br>Energy: 0.91 <br>Valence: 0.69","Track: Girls <br>Artist: aespa <br>Genre: k-pop <br>Popularity: 78 <br>Danceability: 0.57 <br>Energy: 0.97 <br>Valence: 0.65","Track: SUPER BOARD <br>Artist: Stray Kids <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.75 <br>Energy: 0.87 <br>Valence: 0.41","Track: Charmer <br>Artist: Stray Kids <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.79 <br>Energy: 0.76 <br>Valence: 0.73","Track: In the morning <br>Artist: ITZY <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.85 <br>Energy: 0.81 <br>Valence: 0.72","Track: Can't Stop (Seungmin, I.N) <br>Artist: Stray Kids <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.64 <br>Energy: 0.87 <br>Valence: 0.79","Track: Give Me Your TMI <br>Artist: Stray Kids <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.75 <br>Energy: 0.86 <br>Valence: 0.82","Track: First Class <br>Artist: Jack Harlow <br>Genre: k-pop <br>Popularity: 79 <br>Danceability: 0.9 <br>Energy: 0.58 <br>Valence: 0.33","Track: Next Level <br>Artist: aespa <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.82 <br>Energy: 0.85 <br>Valence: 0.82","Track: VERY NICE <br>Artist: SEVENTEEN <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.75 <br>Energy: 0.9 <br>Valence: 0.88","Track: FOREVER 1 <br>Artist: Girls' Generation <br>Genre: k-pop <br>Popularity: 79 <br>Danceability: 0.62 <br>Energy: 0.87 <br>Valence: 0.3","Track: ONLY <br>Artist: LeeHi <br>Genre: k-pop <br>Popularity: 77 <br>Danceability: 0.54 <br>Energy: 0.3 <br>Valence: 0.15","Track: VILLAIN <br>Artist: K/DA;Madison Beer;Kim Petras;League of Legends <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.65 <br>Energy: 0.63 <br>Valence: 0.31","Track: CRY FOR ME <br>Artist: TWICE <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.7 <br>Energy: 0.69 <br>Valence: 0.42","Track: Don't Wanna Cry <br>Artist: SEVENTEEN <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.78 <br>Energy: 0.68 <br>Valence: 0.72","Track: Alcohol-Free <br>Artist: TWICE <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.69 <br>Energy: 0.91 <br>Valence: 0.7","Track: Savage <br>Artist: aespa <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.73 <br>Energy: 0.88 <br>Valence: 0.67","Track: HIP <br>Artist: MAMAMOO <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.78 <br>Energy: 0.73 <br>Valence: 0.82","Track: LAW (Prod. Czaer) <br>Artist: Yoon Mirae;BIBI <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.76 <br>Energy: 0.9 <br>Valence: 0.55","Track: HEYDAY (Prod. Czaer) <br>Artist: Stray Kids <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.89 <br>Energy: 0.81 <br>Valence: 0.7","Track: Feel My Rhythm <br>Artist: Red Velvet <br>Genre: k-pop <br>Popularity: 75 <br>Danceability: 0.41 <br>Energy: 0.94 <br>Valence: 0.42","Track: Opening Sequence <br>Artist: TOMORROW X TOGETHER <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.61 <br>Energy: 0.64 <br>Valence: 0.44","Track: WHATS POPPIN (feat. DaBaby, Tory Lanez & Lil Wayne) - Remix <br>Artist: Jack Harlow;Tory Lanez;DaBaby;Lil Wayne <br>Genre: k-pop <br>Popularity: 76 <br>Danceability: 0.9 <br>Energy: 0.72 <br>Valence: 0.84","Track: Lonely Boy (The tattoo on my ring finger) <br>Artist: TOMORROW X TOGETHER <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.67 <br>Energy: 0.64 <br>Valence: 0.5","Track: VENOM <br>Artist: Stray Kids <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.81 <br>Energy: 0.81 <br>Valence: 0.4","Track: CIRCUS <br>Artist: Stray Kids <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.77 <br>Energy: 0.81 <br>Valence: 0.69","Track: ILLELLA <br>Artist: MAMAMOO <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.52 <br>Energy: 0.83 <br>Valence: 0.81","Track: INVU <br>Artist: TAEYEON <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.6 <br>Energy: 0.82 <br>Valence: 0.4","Track: Illusion <br>Artist: aespa <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.75 <br>Energy: 0.72 <br>Valence: 0.59","Track: Feel Special <br>Artist: TWICE <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.71 <br>Energy: 0.96 <br>Valence: 0.64","Track: SCIENTIST <br>Artist: TWICE <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.79 <br>Energy: 0.86 <br>Valence: 0.65","Track: Guerrilla <br>Artist: ATEEZ <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.56 <br>Energy: 0.89 <br>Valence: 0.58","Track: Queen of Hearts <br>Artist: TWICE <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.67 <br>Energy: 0.85 <br>Valence: 0.81","Track: Blue Flame <br>Artist: LE SSERAFIM <br>Genre: k-pop <br>Popularity: 75 <br>Danceability: 0.78 <br>Energy: 0.72 <br>Valence: 0.76","Track: Beatbox <br>Artist: NCT DREAM <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.86 <br>Energy: 0.7 <br>Valence: 0.77","Track: Bad Boy <br>Artist: Red Velvet <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.71 <br>Energy: 0.74 <br>Valence: 0.81","Track: BEAUTIFUL MONSTER <br>Artist: STAYC <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.59 <br>Energy: 0.65 <br>Valence: 0.51","Track: Heart Burn <br>Artist: SUNMI <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.84 <br>Energy: 0.66 <br>Valence: 0.78","Track: Churchill Downs (feat. Drake) <br>Artist: Jack Harlow;Drake <br>Genre: k-pop <br>Popularity: 77 <br>Danceability: 0.71 <br>Energy: 0.52 <br>Valence: 0.37","Track: STEREOTYPE <br>Artist: STAYC <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.6 <br>Energy: 0.8 <br>Valence: 0.74","Track: POP/STARS <br>Artist: K/DA;Madison Beer;(G)I-DLE;Jaira Burns;League of Legends <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.57 <br>Energy: 0.77 <br>Valence: 0.38","Track: Illusion <br>Artist: aespa <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.75 <br>Energy: 0.72 <br>Valence: 0.59","Track: Tyler Herro <br>Artist: Jack Harlow <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.79 <br>Energy: 0.79 <br>Valence: 0.78","Track: FIRE <br>Artist: EXID <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.75 <br>Energy: 0.94 <br>Valence: 0.87","Track: Basics <br>Artist: TWICE <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.78 <br>Energy: 0.8 <br>Valence: 0.58","Track: Up! <br>Artist: Kep1er <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.75 <br>Energy: 0.93 <br>Valence: 0.92","Track: Butter <br>Artist: BTS <br>Genre: k-pop <br>Popularity: 71 <br>Danceability: 0.76 <br>Energy: 0.46 <br>Valence: 0.7","Track: Nail Tech <br>Artist: Jack Harlow <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.68 <br>Energy: 0.56 <br>Valence: 0.1","Track: Already Best Friends (feat. Chris Brown) <br>Artist: Jack Harlow;Chris Brown <br>Genre: k-pop <br>Popularity: 74 <br>Danceability: 0.87 <br>Energy: 0.58 <br>Valence: 0.87","Track: RUN2U <br>Artist: STAYC <br>Genre: k-pop <br>Popularity: 73 <br>Danceability: 0.72 <br>Energy: 0.68 <br>Valence: 0.36","Track: MORE <br>Artist: K/DA;Madison Beer;(G)I-DLE;Lexie Liu;Jaira Burns;Seraphine;League of Legends <br>Genre: k-pop <br>Popularity: 72 <br>Danceability: 0.66 <br>Energy: 0.79 <br>Valence: 0.2","Track: ANTIFRAGILE <br>Artist: LE SSERAFIM <br>Genre: k-pop <br>Popularity: 77 <br>Danceability: 0.88 <br>Energy: 0.8 <br>Valence: 0.82"],"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text"],"type":"scatter","name":"k-pop","textfont":{"color":"rgba(255,217,61,1)"},"error_y":{"color":"rgba(255,217,61,1)"},"error_x":{"color":"rgba(255,217,61,1)"},"line":{"color":"rgba(255,217,61,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.53500000000000003,0.48099999999999998,0.66200000000000003,0.52800000000000002,0.82699999999999996,0.41699999999999998,0.66300000000000003,0.69499999999999995,0.38200000000000001,0.70199999999999996,0.42999999999999999,0.60699999999999998,0.42699999999999999,0.68200000000000005,0.56299999999999994,0.76400000000000001,0.78700000000000003,0.32400000000000001,0.82899999999999996,0.51600000000000001,0.71699999999999997,0.505,0.46500000000000002,0.745,0.62,0.68400000000000005,0.40000000000000002,0.57699999999999996,0.64800000000000002,0.68700000000000006,0.55000000000000004,0.70099999999999996,0.623,0.71499999999999997,0.81499999999999995,0.71699999999999997,0.63900000000000001,0.48599999999999999,0.56000000000000005,0.48099999999999998,0.56000000000000005,0.54600000000000004],"y":[74,71,73,71,71,71,74,71,72,72,77,76,72,72,72,79,74,73,72,74,71,71,71,72,71,73,74,72,71,77,77,72,73,79,72,71,71,71,71,71,71,71],"mode":"markers","marker":{"color":"rgba(255,107,107,1)","size":10,"opacity":0.80000000000000004,"line":{"color":"rgba(255,107,107,1)"}},"text":["Track: Mann Mera <br>Artist: Gajendra Verma <br>Genre: pop-film <br>Popularity: 74 <br>Danceability: 0.54 <br>Energy: 0.76 <br>Valence: 0.37","Track: Jaan 'Nisaar (Arijit) <br>Artist: Arijit Singh <br>Genre: pop-film <br>Popularity: 71 <br>Danceability: 0.48 <br>Energy: 0.39 <br>Valence: 0.26","Track: Jhoom - R&B Mix <br>Artist: Ali Zafar <br>Genre: pop-film <br>Popularity: 73 <br>Danceability: 0.66 <br>Energy: 0.4 <br>Valence: 0.62","Track: Tum Hi Ho <br>Artist: Arijit Singh <br>Genre: pop-film <br>Popularity: 71 <br>Danceability: 0.53 <br>Energy: 0.45 <br>Valence: 0.32","Track: Lover <br>Artist: Diljit Dosanjh <br>Genre: pop-film <br>Popularity: 71 <br>Danceability: 0.83 <br>Energy: 0.59 <br>Valence: 0.77","Track: Qaafirana <br>Artist: Arijit Singh;Nikhita Gandhi <br>Genre: pop-film <br>Popularity: 71 <br>Danceability: 0.42 <br>Energy: 0.43 <br>Valence: 0.21","Track: Peaches <br>Artist: Diljit Dosanjh <br>Genre: pop-film <br>Popularity: 74 <br>Danceability: 0.66 <br>Energy: 0.48 <br>Valence: 0.34","Track: Ghungroo (From \"War\") <br>Artist: Vishal-Shekhar;Arijit Singh;Shilpa Rao;Kumaar <br>Genre: pop-film <br>Popularity: 71 <br>Danceability: 0.7 <br>Energy: 0.73 <br>Valence: 0.86","Track: Khuda Jaane <br>Artist: Vishal-Shekhar;KK;Shilpa Rao <br>Genre: pop-film <br>Popularity: 72 <br>Danceability: 0.38 <br>Energy: 0.63 <br>Valence: 0.72","Track: Tu Jaane Na <br>Artist: Atif Aslam;Pritam <br>Genre: pop-film <br>Popularity: 72 <br>Danceability: 0.7 <br>Energy: 0.86 <br>Valence: 0.83","Track: Galliyan Returns (From \"Ek Villain Returns\") <br>Artist: Ankit Tiwari;Manoj Muntashir <br>Genre: pop-film <br>Popularity: 77 <br>Danceability: 0.43 <br>Energy: 0.61 <br>Valence: 0.24","Track: Pehla Pyaar <br>Artist: Armaan Malik;Vishal Mishra <br>Genre: pop-film <br>Popularity: 76 <br>Danceability: 0.61 <br>Energy: 0.71 <br>Valence: 0.61","Track: Tujhe Kitna Chahne Lage (From \"Kabir Singh\") <br>Artist: Arijit Singh;Mithoon <br>Genre: pop-film <br>Popularity: 72 <br>Danceability: 0.43 <br>Energy: 0.4 <br>Valence: 0.31","Track: Jeena Jeena <br>Artist: Atif Aslam <br>Genre: pop-film <br>Popularity: 72 <br>Danceability: 0.68 <br>Energy: 0.34 <br>Valence: 0.55","Track: Rait Zara Si (From \"Atrangi Re\") <br>Artist: A.R. Rahman;Arijit Singh;Shashaa Tirupati <br>Genre: pop-film <br>Popularity: 72 <br>Danceability: 0.56 <br>Energy: 0.5 <br>Valence: 0.24","Track: Thenmozhi (From \"Thiruchitrambalam\") <br>Artist: Santhosh Narayanan;Anirudh Ravichander <br>Genre: pop-film <br>Popularity: 79 <br>Danceability: 0.76 <br>Energy: 0.53 <br>Valence: 0.86","Track: Srivalli (From \"Pushpa The Rise Part - 01\") <br>Artist: Javed Ali;Devi Sri Prasad <br>Genre: pop-film <br>Popularity: 74 <br>Danceability: 0.79 <br>Energy: 0.6 <br>Valence: 0.74","Track: Mere Yaaraa (From \"Sooryavanshi\") <br>Artist: Arijit Singh;Neeti Mohan;Rashmi Virag <br>Genre: pop-film <br>Popularity: 73 <br>Danceability: 0.32 <br>Energy: 0.54 <br>Valence: 0.49","Track: Chand Sifarish <br>Artist: Jatin-Lalit;Shaan;Kailash Kher;Prasoon Joshi <br>Genre: pop-film <br>Popularity: 72 <br>Danceability: 0.83 <br>Energy: 0.66 <br>Valence: 0.86","Track: Fitoor <br>Artist: Mithoon;Arijit Singh;Neeti Mohan;Karan Malhotra <br>Genre: pop-film <br>Popularity: 74 <br>Danceability: 0.52 <br>Energy: 0.48 <br>Valence: 0.21","Track: Tu / You <br>Artist: Armaan Malik <br>Genre: pop-film <br>Popularity: 71 <br>Danceability: 0.72 <br>Energy: 0.47 <br>Valence: 0.43","Track: Soch Na Sake <br>Artist: Amaal Mallik;Arijit Singh;Tulsi Kumar <br>Genre: pop-film <br>Popularity: 71 <br>Danceability: 0.5 <br>Energy: 0.67 <br>Valence: 0.52","Track: Bandeya (feat. Arijit Singh) - From \"Dil Juunglee\" <br>Artist: Shaarib Toshi;Arijit Singh <br>Genre: pop-film <br>Popularity: 71 <br>Danceability: 0.47 <br>Energy: 0.55 <br>Valence: 0.42","Track: Meri Jaan <br>Artist: Neeti Mohan;Sanjay Leela Bhansali <br>Genre: pop-film <br>Popularity: 72 <br>Danceability: 0.74 <br>Energy: 0.43 <br>Valence: 0.69","Track: Nazm Nazm <br>Artist: Arko <br>Genre: pop-film <br>Popularity: 71 <br>Danceability: 0.62 <br>Energy: 0.63 <br>Valence: 0.56","Track: Tera Hone Laga Hoon <br>Artist: Atif Aslam;Alisha Chinai;Pritam <br>Genre: pop-film <br>Popularity: 73 <br>Danceability: 0.68 <br>Energy: 0.77 <br>Valence: 0.54","Track: Atak Gaya - Arijit Singh <br>Artist: Arijit Singh;Rupali Moghe <br>Genre: pop-film <br>Popularity: 74 <br>Danceability: 0.4 <br>Energy: 0.37 <br>Valence: 0.51","Track: O'Meri Laila <br>Artist: Atif Aslam;Jyotica Tangri <br>Genre: pop-film <br>Popularity: 72 <br>Danceability: 0.58 <br>Energy: 0.81 <br>Valence: 0.76","Track: Namo Namo <br>Artist: Amit Trivedi <br>Genre: pop-film <br>Popularity: 71 <br>Danceability: 0.65 <br>Energy: 0.71 <br>Valence: 0.33","Track: Ponni Nadhi (From \"Ponniyin Selvan Part -1\") - Tamil <br>Artist: A.R. Rahman;A. R. Reihana;Bamba Bakya <br>Genre: pop-film <br>Popularity: 77 <br>Danceability: 0.69 <br>Energy: 0.64 <br>Valence: 0.56","Track: Dil Ko Karaar Aaya (From \"Sukoon\") <br>Artist: Yasser Desai;Neha Kakkar;Rajat Nagpal <br>Genre: pop-film <br>Popularity: 77 <br>Danceability: 0.55 <br>Energy: 0.45 <br>Valence: 0.39","Track: Mere Liye Tum Kaafi Ho (From \"Shubh Mangal Zyada Saavdhan\") <br>Artist: Ayushmann Khurrana;Tanishk-Vayu <br>Genre: pop-film <br>Popularity: 72 <br>Danceability: 0.7 <br>Energy: 0.64 <br>Valence: 0.81","Track: Chola Chola <br>Artist: Sathyaprakash;VM Mahalingam;Nakul Abhyankar <br>Genre: pop-film <br>Popularity: 73 <br>Danceability: 0.62 <br>Energy: 0.66 <br>Valence: 0.75","Track: Mallipoo <br>Artist: A.R. Rahman;Madhushree <br>Genre: pop-film <br>Popularity: 79 <br>Danceability: 0.72 <br>Energy: 0.65 <br>Valence: 0.76","Track: Param Sundari <br>Artist: A.R. Rahman;Shreya Ghoshal <br>Genre: pop-film <br>Popularity: 72 <br>Danceability: 0.81 <br>Energy: 0.76 <br>Valence: 0.82","Track: Enna Sona <br>Artist: A.R. Rahman;Arijit Singh <br>Genre: pop-film <br>Popularity: 71 <br>Danceability: 0.72 <br>Energy: 0.42 <br>Valence: 0.38","Track: Chauffeur <br>Artist: Diljit Dosanjh;Tory Lanez;Ikky <br>Genre: pop-film <br>Popularity: 71 <br>Danceability: 0.64 <br>Energy: 0.77 <br>Valence: 0.54","Track: Zaalima <br>Artist: Arijit Singh;Harshdeep Kaur <br>Genre: pop-film <br>Popularity: 71 <br>Danceability: 0.49 <br>Energy: 0.9 <br>Valence: 0.65","Track: Tujh Mein Rab Dikhta Hai <br>Artist: Roop Kumar Rathod <br>Genre: pop-film <br>Popularity: 71 <br>Danceability: 0.56 <br>Energy: 0.6 <br>Valence: 0.75","Track: O Saathi <br>Artist: Atif Aslam;Arko <br>Genre: pop-film <br>Popularity: 71 <br>Danceability: 0.48 <br>Energy: 0.5 <br>Valence: 0.45","Track: Pal Pal Dil Ke Paas- Title Track <br>Artist: Arijit Singh;Parampara Tandon <br>Genre: pop-film <br>Popularity: 71 <br>Danceability: 0.56 <br>Energy: 0.51 <br>Valence: 0.39","Track: Ratchasa Maamaney <br>Artist: Shreya Ghoshal;Palakad Sreeram;Mahesh Vinayakram <br>Genre: pop-film <br>Popularity: 71 <br>Danceability: 0.55 <br>Energy: 0.79 <br>Valence: 0.43"],"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text"],"type":"scatter","name":"pop-film","textfont":{"color":"rgba(255,107,107,1)"},"error_y":{"color":"rgba(255,107,107,1)"},"error_x":{"color":"rgba(255,107,107,1)"},"line":{"color":"rgba(255,107,107,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.72599999999999998,0.498,0.624,0.83499999999999996,0.97999999999999998,0.81899999999999995,0.52200000000000002,0.78500000000000003,0.60999999999999999,0.622,0.68200000000000005,0.746],"y":[83,80,83,76,74,71,77,73,71,74,73,73],"mode":"markers","marker":{"color":"rgba(199,125,255,1)","size":10,"opacity":0.80000000000000004,"line":{"color":"rgba(199,125,255,1)"}},"text":["Track: death bed (coffee for your head) <br>Artist: Powfu;beabadoobee <br>Genre: sad <br>Popularity: 83 <br>Danceability: 0.73 <br>Energy: 0.43 <br>Valence: 0.35","Track: Get You The Moon (feat. Snøw) <br>Artist: Kina;Snøw <br>Genre: sad <br>Popularity: 80 <br>Danceability: 0.5 <br>Energy: 0.23 <br>Valence: 0.09","Track: Living Life, In The Night <br>Artist: Cheriimoya;Sierra Kidd <br>Genre: sad <br>Popularity: 83 <br>Danceability: 0.62 <br>Energy: 0.5 <br>Valence: 0.3","Track: MEMORIES! <br>Artist: 347aidan <br>Genre: sad <br>Popularity: 76 <br>Danceability: 0.84 <br>Energy: 0.38 <br>Valence: 0.31","Track: Dancing in My Room <br>Artist: 347aidan <br>Genre: sad <br>Popularity: 74 <br>Danceability: 0.98 <br>Energy: 0.41 <br>Valence: 0.76","Track: Feel Like God <br>Artist: gazzzy;framed <br>Genre: sad <br>Popularity: 71 <br>Danceability: 0.82 <br>Energy: 0.35 <br>Valence: 0.12","Track: Can We Kiss Forever? <br>Artist: Kina;Adriana Proenza <br>Genre: sad <br>Popularity: 77 <br>Danceability: 0.52 <br>Energy: 0.13 <br>Valence: 0.12","Track: ALL GIRLS ARE THE SAME <br>Artist: RØNIN <br>Genre: sad <br>Popularity: 73 <br>Danceability: 0.78 <br>Energy: 0.34 <br>Valence: 0.47","Track: Out Of My Mind <br>Artist: Gentrammel <br>Genre: sad <br>Popularity: 71 <br>Danceability: 0.61 <br>Energy: 0.61 <br>Valence: 0.66","Track: Dead and Cold <br>Artist: SadBoyProlific <br>Genre: sad <br>Popularity: 74 <br>Danceability: 0.62 <br>Energy: 0.47 <br>Valence: 0.72","Track: NUMB <br>Artist: Chri$tian Gate$ <br>Genre: sad <br>Popularity: 73 <br>Danceability: 0.68 <br>Energy: 0.6 <br>Valence: 0.82","Track: MARCELINE <br>Artist: Lil God Dan <br>Genre: sad <br>Popularity: 73 <br>Danceability: 0.75 <br>Energy: 0.81 <br>Valence: 0.6"],"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text"],"type":"scatter","name":"sad","textfont":{"color":"rgba(199,125,255,1)"},"error_y":{"color":"rgba(199,125,255,1)"},"error_x":{"color":"rgba(199,125,255,1)"},"line":{"color":"rgba(199,125,255,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cr-section cr-column-screen sidebar-left">
+<div class="narrative-col">
+<div class="trigger new-trigger" data-focus-on="cr-wordcloud">
+<div class="narrative">
+<p>So who are the artists behind the most popular tracks in 2023?</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-wordcloud">
+<div class="narrative">
+<p>The bigger the name, the more high-popularity tracks that artist appears in.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-wordcloud">
+<div class="narrative">
+<p>Bad Bunny, Daddy Yankee, BTS, Calvin Harris — global names whose music travels without translation.</p>
+</div>
+</div>
+</div>
+<div class="sticky-col">
+<div class="sticky-col-stack">
+<div id="cr-wordcloud" class="sticky">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="pres_v3_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="act-3-genre-empires-rise-and-fall" class="level2">
+<h2 class="anchored" data-anchor-id="act-3-genre-empires-rise-and-fall">Act 3 — Genre Empires Rise and Fall</h2>
+<p>Which genres dominate as popularity increases? Not every genre that appears in deep cuts makes it to the top.</p>
+<div class="cr-section cr-column-screen sidebar-left">
+<div class="narrative-col">
+<div class="trigger new-trigger" data-focus-on="cr-stream">
+<div class="narrative">
+<p>Some genres grow stronger as popularity rises — others fade out completely.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-stream">
+<div class="narrative">
+<p>The genres that dominate deep cuts are not the same ones that dominate mega hits. Some genres climb — others disappear entirely as popularity rises.</p>
+</div>
+</div>
+</div>
+<div class="sticky-col">
+<div class="sticky-col-stack">
+<div id="cr-stream" class="sticky">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="pres_v3_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cr-section cr-column-screen sidebar-left">
+<div class="narrative-col">
+<div class="trigger new-trigger" data-focus-on="cr-stacked">
+<div class="narrative">
+<p>Which popularity tiers belong to which genres?</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-stacked">
+<div class="narrative">
+<p>As we move up the popularity ladder, the genre landscape shifts dramatically. Deep cuts are dominated by obscure genres spread thin.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-stacked">
+<div class="narrative">
+<p>But as we climb toward mega hits, specific genres start to claim territory.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-stacked">
+<div class="narrative">
+<p>The mega-hit tier looks nothing like the deep cuts tier — it’s a completely different genre landscape.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-stacked">
+<div class="narrative">
+<p>Not all genres scale equally. Some own the deep cuts but vanish at the top. Others barely show up in obscurity but dominate the mega hits.</p>
+</div>
+</div>
+</div>
+<div class="sticky-col">
+<div class="sticky-col-stack">
+<div id="cr-stacked" class="sticky">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="pres_v3_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cr-section cr-column-screen sidebar-left">
+<div class="narrative-col">
+<div class="trigger new-trigger" data-focus-on="cr-treemap">
+<div class="narrative">
+<p>How fragmented is the mega-hit landscape today?</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-treemap">
+<div class="narrative">
+<p>The mega-hit landscape is surprisingly fragmented. No single genre owns the top — popularity is spread across dozens of genres, each carving out its own slice.</p>
+</div>
+</div>
+</div>
+<div class="sticky-col">
+<div class="sticky-col-stack">
+<div id="cr-treemap" class="sticky">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="pres_v3_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="act-4-do-hits-sound-different-from-non-hits" class="level2">
+<h2 class="anchored" data-anchor-id="act-4-do-hits-sound-different-from-non-hits">Act 4 — Do Hits Sound Different From Non-Hits?</h2>
+<p>We compared the audio profiles of tracks scoring above and below 70 in popularity to see what sets the hits apart.</p>
+<div class="cr-section cr-column-screen sidebar-left">
+<div class="narrative-col">
+<div class="trigger new-trigger" data-focus-on="cr-radar">
+<div class="narrative">
+<p>We’ve looked at genre, danceability, energy, and artist fame. But here’s the question that ties it all together — what does a popular song actually sound like compared to one that didn’t make the cut?</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-radar">
+<div class="narrative">
+<p>Here’s the uncomfortable truth. When you compare the average audio profile of a popular song to a non-popular one, they look almost the same. Danceability is slightly higher for hits. Instrumentalness is slightly lower — popular songs tend to have more vocals. But the difference is razor thin.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-radar">
+<div class="narrative">
+<p>Audio features alone don’t make a hit. Something else does — and the data can’t tell us what.</p>
+</div>
+</div>
+</div>
+<div class="sticky-col">
+<div class="sticky-col-stack">
+<div id="cr-radar" class="sticky">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="pres_v3_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cr-section cr-column-screen sidebar-left">
+<div class="narrative-col">
+<div class="trigger new-trigger" data-focus-on="cr-heatmap">
+<div class="narrative">
+<p>Which audio features actually correlate with popularity?</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-heatmap">
+<div class="narrative">
+<p>Loudness and danceability have the strongest positive correlation with popularity out of all the audio features. Acousticness and instrumentalness drag it down. Quiet, acoustic music struggles to break through.</p>
+</div>
+</div>
+</div>
+<div class="sticky-col">
+<div class="sticky-col-stack">
+<div id="cr-heatmap" class="sticky">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="pres_v3_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cr-section cr-column-screen sidebar-left">
+<div class="narrative-col">
+<div class="trigger new-trigger" data-focus-on="cr-histogram">
+<div class="narrative">
+<p>Are mega hits getting shorter?</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-histogram">
+<div class="narrative">
+<p>Mega hits are slightly shorter on average than other tracks. In a world of shrinking attention spans, brevity is rewarded.</p>
+</div>
+</div>
+</div>
+<div class="sticky-col">
+<div class="sticky-col-stack">
+<div id="cr-histogram" class="sticky">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="pres_v3_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cr-section cr-column-screen sidebar-left">
+<div class="narrative-col">
+<div class="trigger new-trigger" data-focus-on="cr-barplot">
+<div class="narrative">
+<p>And who dominates the mega-hit space?</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-barplot">
+<div class="narrative">
+<p>The artists dominating mega hits are global names — spanning Latin, K-Pop, and electronic genres. There is no single sound at the top, but there is a single type of reach: planetary.</p>
+</div>
+</div>
+</div>
+<div class="sticky-col">
+<div class="sticky-col-stack">
+<div id="cr-barplot" class="sticky">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="pres_v3_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>In 2023, Spotify’s most popular songs spanned genres, languages, moods, and tempos. K-Pop dominated the high danceability corner. Latin artists ruled the artist charts. Chill and Sad music proved that even somber sounds can move people. And yet — when you look at the raw audio features, popular songs and non-popular songs are nearly identical.</p>
+<p>Popularity on Spotify isn’t just about how a song sounds. It’s about who made it, where they’re from, how many people already know them, and whether the moment was right. The data can show us patterns. But it can’t explain the magic.</p>
+<p><em>Data: <a href="https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset">Spotify Tracks Dataset via HuggingFace</a></em><br>
+<em>Analysis by Diya Patel &amp; Dianna Roblero</em></p>
+<div class="cr-section cr-column-screen sidebar-left">
+<div class="narrative-col">
+<div class="trigger new-trigger" data-focus-on="cr-finale">
+<div class="narrative">
+<p>One last track before the music stops.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-finale">
+<div class="narrative">
+<p>Thank you for listening!</p>
+</div>
+</div>
+</div>
+<div class="sticky-col">
+<div class="sticky-col-stack">
+<div id="cr-finale" class="sticky">
+<section class="spotify-finale transition-graph">
+  <h2 class="spotify-finale-title anchored">Thank <span>You</span></h2>
+  <img class="spotify-finale-image" src="spotify-cat.JPG" alt="White cat wearing headphones and sunglasses">
+  <p class="spotify-finale-quote">"Music for every moment." <strong>— Spotify's official motto</strong></p>
+</section>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

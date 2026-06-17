@@ -1,0 +1,1182 @@
+---
+title: "Inside Spotify's hit tracks of 2023"
+format: 
+  closeread-html:
+    css: styles.css
+    cr-style:
+      narrative-background-color: "#0d0d0d"
+      narrative-text-color: "#ffffff"
+execute:
+  cache: false
+---
+
+```{=html}
+<style>
+#progress-bar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  height: 4px !important;
+  width: 0% !important;
+  background: #FF2D78 !important;
+  z-index: 9999 !important;
+  transition: width 0.1s ease !important;
+}
+
+
+#now-playing {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  background: #111111 !important;
+  border-top: 1px solid #333333 !important;
+  padding: 10px 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  z-index: 9998 !important;
+  font-family: Arial, sans-serif !important;
+  height: 80px !important;
+}
+
+#now-playing-album {
+  width: 54px !important;
+  height: 54px !important;
+  background: linear-gradient(135deg, #1DB954, #191414) !important;
+  border-radius: 4px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 24px !important;
+  flex-shrink: 0 !important;
+}
+
+#now-playing-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  min-width: 220px !important;
+}
+
+#now-playing-text {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+
+#now-playing-title {
+  color: white !important;
+  font-size: 14px !important;
+  font-weight: bold !important;
+}
+
+#now-playing-artist {
+  color: #b3b3b3 !important;
+  font-size: 12px !important;
+}
+
+#now-playing-heart {
+  color: #FF2D78 !important;
+  font-size: 18px !important;
+  margin-left: 12px !important;
+  cursor: pointer !important;
+}
+
+#now-playing-center {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 8px !important;
+  max-width: 500px !important;
+  margin: 0 40px !important;
+}
+
+#now-playing-controls {
+  display: flex !important;
+  gap: 20px !important;
+  color: white !important;
+  font-size: 20px !important;
+  align-items: center !important;
+}
+
+#now-playing-bar-container {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#now-playing-time-start {
+  color: #b3b3b3 !important;
+  font-size: 11px !important;
+  min-width: 35px !important;
+  text-align: right !important;
+}
+
+#now-playing-time-end {
+  color: #b3b3b3 !important;
+  font-size: 11px !important;
+  min-width: 35px !important;
+}
+
+#now-playing-track {
+  flex: 1 !important;
+  height: 5px !important;
+  background: #535353 !important;
+  border-radius: 3px !important;
+  position: relative !important;
+  cursor: pointer !important;
+}
+
+#now-playing-fill {
+  height: 100% !important;
+  background: #FF2D78 !important;
+  border-radius: 3px !important;
+  width: 0% !important;
+  transition: width 0.1s ease !important;
+}
+
+#now-playing-right {
+  min-width: 150px !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+}
+
+.eq-container {
+  display: flex !important;
+  align-items: flex-end !important;
+  gap: 3px !important;
+  height: 30px !important;
+  padding: 0 8px !important;
+}
+
+.eq-bar-small {
+  width: 5px !important;
+  background: #1DB954 !important;
+  border-radius: 2px 2px 0 0 !important;
+  animation: eqBounce 0.8s ease-in-out infinite !important;
+}
+
+#eqs1 { height: 60%; animation-delay: 0s !important; }
+#eqs2 { height: 90%; animation-delay: 0.2s !important; }
+#eqs3 { height: 40%; animation-delay: 0.4s !important; }
+#eqs4 { height: 75%; animation-delay: 0.1s !important; }
+
+@keyframes eqBounce {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.3); }
+}
+
+.spotify-cover,
+.spotify-finale {
+  min-height: calc(100vh - 80px);
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,0,255,0.16), transparent 34%),
+    radial-gradient(circle at 85% 70%, rgba(64,224,208,0.14), transparent 38%),
+    #050505;
+  color: white;
+  padding: clamp(42px, 8vw, 120px);
+  padding-bottom: max(130px, 12vh);
+}
+
+.spotify-cover::before,
+.spotify-finale::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.spotify-cover-kicker {
+  position: relative;
+  z-index: 1;
+  color: #40E0D0;
+  font-size: clamp(0.78rem, 1.2vw, 1rem);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.spotify-cover-title,
+.spotify-finale-title {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0;
+  color: white !important;
+  font-size: clamp(3rem, 8vw, 7.5rem);
+  line-height: 0.95;
+  font-weight: 900;
+}
+
+.spotify-cover-title span,
+.spotify-finale-title span {
+  color: #FF00FF;
+}
+
+.spotify-cover-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+  margin: 32px 0 0;
+  color: white;
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  line-height: 1.65;
+}
+
+.spotify-cover-names {
+  position: relative;
+  z-index: 1;
+  margin-top: 42px;
+  color: #FFD966;
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.spotify-cover-accent {
+  position: relative;
+  z-index: 1;
+  width: min(420px, 70vw);
+  height: 7px;
+  margin-top: 24px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #FF00FF, #FF7F50, #FFD966, #40E0D0, #4D96FF);
+  box-shadow: 0 0 28px rgba(255,0,255,0.38);
+}
+
+.spotify-finale {
+  align-items: center;
+  text-align: center;
+}
+
+.spotify-finale-title {
+  font-size: clamp(3.5rem, 9vw, 8rem);
+}
+
+.spotify-finale-image {
+  position: relative;
+  z-index: 1;
+  width: min(390px, 70vw);
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin: 28px auto 22px;
+  border-radius: 6px;
+  border: 2px solid rgba(255,255,255,0.15);
+  box-shadow:
+    0 0 0 6px rgba(64,224,208,0.08),
+    0 25px 80px rgba(255,0,255,0.25);
+}
+
+.spotify-finale-quote {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: white;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-style: italic;
+}
+
+.spotify-finale-quote strong {
+  color: #40E0D0;
+  font-style: normal;
+}
+
+.spotify-cover > *,
+.spotify-finale > * {
+  animation: coverEnter 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.spotify-cover > *:nth-child(2),
+.spotify-finale > *:nth-child(2) { animation-delay: 0.12s; }
+.spotify-cover > *:nth-child(3),
+.spotify-finale > *:nth-child(3) { animation-delay: 0.24s; }
+.spotify-cover > *:nth-child(4),
+.spotify-finale > *:nth-child(4) { animation-delay: 0.36s; }
+.spotify-cover > *:nth-child(5) { animation-delay: 0.48s; }
+
+@keyframes coverEnter {
+  from { opacity: 0; transform: translateY(34px); filter: blur(7px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #050505;
+}
+
+body {
+  background: #050505 !important;
+}
+
+.js-transitions .transition-title,
+.js-transitions .transition-text,
+.js-transitions .transition-graph {
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+
+.transition-title {
+  position: relative;
+  transform-origin: left center;
+}
+
+.js-transitions .transition-title {
+  transform: translateY(34px);
+  filter: blur(5px);
+  transition:
+    opacity 0.85s ease,
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.85s ease;
+}
+
+.transition-title::after {
+  content: "";
+  display: block;
+  width: min(170px, 45vw);
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #FF00FF, #40E0D0, #FFD966);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.9s ease 0.2s;
+}
+
+.transition-title.is-visible::after {
+  transform: scaleX(1);
+}
+
+.js-transitions .transition-text {
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.transition-graph {
+  border-radius: 6px;
+  transform-origin: center center;
+}
+
+.js-transitions .transition-graph {
+  transform: translateY(42px) scale(0.965);
+  filter: saturate(0.7) brightness(0.7);
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1s ease,
+    box-shadow 1s ease;
+}
+
+.transition-title.is-visible,
+.transition-text.is-visible,
+.transition-graph.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: none;
+}
+
+.transition-graph.is-visible {
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.08),
+    0 18px 60px rgba(255,0,255,0.12),
+    0 0 45px rgba(64,224,208,0.08);
+}
+
+.js-transitions .transition-text.from-left {
+  transform: translateX(-28px);
+}
+
+.js-transitions .transition-text.from-right {
+  transform: translateX(28px);
+}
+
+.transition-text.from-left.is-visible,
+.transition-text.from-right.is-visible {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .transition-title,
+  .transition-text,
+  .transition-graph,
+  .transition-title::after {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
+
+/*  fix text visibility */
+.cr-section p,
+.level2 p,
+.level3 p,
+main > p {
+  color: #ffffff !important;
+  opacity: 1 !important;
+} 
+
+.transition-text {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* .js-transitions .transition-text {
+  opacity: 1 !important;
+  transform: none !important;
+} */
+
+body, html, main, .content {
+  background-color: #0d0d0d !important;
+}
+
+.quarto-container {
+  background-color: #0d0d0d !important;
+}
+
+
+.cell-output-display {
+  border-radius: 8px !important;
+  border: 1px solid #2a2a2a !important;
+  padding: 8px !important;
+  background-color: #111111 !important;
+}
+
+h1, h2, h3 {
+  color: #1DB954 !important;
+}
+
+h1.title {
+  display: none !important;
+}
+
+</style>
+```
+
+```{=html}
+<div id="progress-bar"></div>
+
+<div id="now-playing">
+  <div id="now-playing-left">
+    <div id="now-playing-album">
+      <div class="eq-container">
+        <div class="eq-bar-small" id="eqs1"></div>
+        <div class="eq-bar-small" id="eqs2"></div>
+        <div class="eq-bar-small" id="eqs3"></div>
+        <div class="eq-bar-small" id="eqs4"></div>
+      </div>
+    </div>
+    <div id="now-playing-text">
+      <div id="now-playing-title">Spotify's Top Tracks of 2023</div>
+      <div id="now-playing-artist">Dianna Roblero and Diya Patel</div>
+    </div>
+    <div id="now-playing-heart">♥</div>
+  </div>
+  <div id="now-playing-center">
+    <div id="now-playing-controls">⏮ ⏸ ⏭</div>
+    <div id="now-playing-bar-container">
+      <span id="now-playing-time-start">0:00</span>
+      <div id="now-playing-track">
+        <div id="now-playing-fill"></div>
+      </div>
+      <span id="now-playing-time-end">4:23</span>
+    </div>
+  </div>
+  <div id="now-playing-right">
+    <img src="https://storage.googleapis.com/pr-newsroom-wp/1/2018/11/Spotify_Logo_RGB_Green.png" style="height: 22px; object-fit: contain;"/>
+  </div>
+</div>
+
+<script>
+const sections = [
+  { title: "Inside Spotify's Hit Tracks of 2023",       artist: "Diya Patel & Dianna Roblero" },
+  { title: "How Danceable Are the Most Popular Genres?", artist: "Dianna Roblero & Diya Patel" },
+  { title: "The Audio Fingerprint of Popular Genres",    artist: "Dianna Roblero & Diya Patel" },
+  { title: "Does Danceability Make You Popular?",        artist: "Dianna Roblero & Diya Patel" },
+  { title: "Who Dominates Popular Music?",               artist: "Dianna Roblero & Diya Patel" },
+  { title: "Which Genres Climb the Ladder?",             artist: "Dianna Roblero & Diya Patel" },
+  { title: "Genre Share by Popularity Tier",             artist: "Dianna Roblero & Diya Patel" },
+  { title: "The Mega-Hit Landscape",                     artist: "Dianna Roblero & Diya Patel" },
+  { title: "Do Hits Sound Different From Non-Hits?",     artist: "Dianna Roblero & Diya Patel" },
+  { title: "What Correlates With Popularity?",           artist: "Dianna Roblero & Diya Patel" },
+  { title: "Are Hits Getting Shorter?",                  artist: "Dianna Roblero & Diya Patel" },
+  { title: "Who Dominates the Mega-Hits?",               artist: "Dianna Roblero & Diya Patel" },
+  { title: "Thank You",                                  artist: "Diya Patel & Dianna Roblero" },
+];
+
+window.addEventListener('scroll', function() {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = (scrollTop / docHeight) * 100;
+
+  document.getElementById('progress-bar').style.width = progress + '%';
+  document.getElementById('now-playing-fill').style.width = progress + '%';
+
+  const totalSecs = 263;
+  const elapsed = Math.floor((progress / 100) * totalSecs);
+  const mins = Math.floor(elapsed / 60);
+  const secs = elapsed % 60;
+  document.getElementById('now-playing-time-start').textContent =
+    mins + ':' + (secs < 10 ? '0' : '') + secs;
+
+  const idx = Math.min(Math.floor((progress / 100) * sections.length), sections.length - 1);
+  document.getElementById('now-playing-title').textContent = sections[idx].title;
+  document.getElementById('now-playing-artist').textContent = sections[idx].artist;
+});
+
+document.documentElement.classList.add('js-transitions');
+
+function setupSpotifyTransitions() {
+  const titles = document.querySelectorAll('h1, h2, h3');
+  const textBlocks = document.querySelectorAll(
+    '.cr-section > p, main > p, .level2 > p, .level3 > p'
+  );
+  const graphs = document.querySelectorAll(
+    '.cell-output-display, figure, .quarto-figure'
+  );
+  titles.forEach((el) => el.classList.add('transition-title'));
+  textBlocks.forEach((el, i) => {
+    el.classList.add('transition-text');
+    el.classList.add(i % 2 === 0 ? 'from-left' : 'from-right');
+  });
+  graphs.forEach((el) => el.classList.add('transition-graph'));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.transition-title, .transition-text, .transition-graph')
+    .forEach((el) => observer.observe(el));
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupSpotifyTransitions);
+} else {
+  setupSpotifyTransitions();
+}
+</script>
+```
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(ggridges)
+library(GGally)
+library(wordcloud)
+library(RColorBrewer)
+library(scales)
+library(treemapify)
+library(fmsb)
+library(plotly)
+
+spotify = read_csv("spotify_data.csv") %>%
+  distinct(track_id, .keep_all = TRUE) %>%
+  drop_na(artists, track_name, track_genre) %>%
+  mutate(
+    duration_min = duration_ms / 60000,
+    hit_level = case_when(
+      popularity >= 76 ~ "Mega hits (76-100)",
+      popularity >= 51 ~ "Popular tracks (51-75)",
+      popularity >= 26 ~ "Middle popularity (26-50)",
+      TRUE ~ "Deep cuts (0-25)"
+    ),
+    hit_level = factor(hit_level, levels = c(
+      "Deep cuts (0-25)",
+      "Middle popularity (26-50)",
+      "Popular tracks (51-75)",
+      "Mega hits (76-100)"
+    )),
+    popularity_tier = hit_level
+  )
+
+top6_genres = c("pop-film", "k-pop", "chill", "sad", "grunge", "indian")
+spotify_top6 = spotify %>% filter(track_genre %in% top6_genres)
+
+stack_genres = spotify %>%
+  filter(hit_level == "Mega hits (76-100)") %>%
+  count(track_genre, sort = TRUE) %>%
+  slice_head(n = 10) %>%
+  pull(track_genre)
+
+genre_summary = spotify %>%
+  group_by(track_genre) %>%
+  summarise(
+    songs = n(),
+    avg_popularity = mean(popularity),
+    avg_danceability = mean(danceability),
+    avg_energy = mean(energy),
+    avg_valence = mean(valence),
+    avg_acousticness = mean(acousticness),
+    avg_speechiness = mean(speechiness),
+    avg_instrumentalness = mean(instrumentalness),
+    avg_liveness = mean(liveness),
+    avg_tempo = mean(tempo),
+    avg_duration = mean(duration_min),
+    .groups = "drop"
+  ) %>%
+  filter(songs >= 100)
+
+plot_theme = theme_minimal(base_size = 13) +
+  theme(
+    plot.background = element_rect(fill = "#0d1117", color = NA),
+    panel.background = element_rect(fill = "#0d1117", color = NA),
+    legend.background = element_rect(fill = "#0d1117", color = NA),
+    legend.key = element_rect(fill = "#0d1117", color = NA),
+    plot.title = element_text(face = "bold", size = 18, color = "white"),
+    plot.subtitle = element_text(color = "gray75", size = 11),
+    axis.title = element_text(face = "bold", color = "white"),
+    axis.text = element_text(color = "gray85"),
+    legend.title = element_text(face = "bold", color = "white"),
+    legend.text = element_text(color = "gray85"),
+    panel.grid.major = element_line(color = "gray22", linewidth = 0.25),
+    panel.grid.minor = element_blank()
+  )
+```
+
+```{=html}
+<section class="spotify-cover">
+  <div class="spotify-cover-kicker">STAT 363 · The Final Dance</div>
+  <h1 class="spotify-cover-title">Inside Spotify's <span>hit tracks</span> of 2023</h1>
+  <p class="spotify-cover-copy">
+    What did it take to be popular on Spotify in 2023? We analyzed 114,000 tracks
+    across various genres — and filtered down to the ones that actually made it.
+    Popularity scores above 70, real play counts, real listeners. This is what
+    the most popular music on Spotify actually sounds like.
+  </p>
+  <div class="spotify-cover-names">Diya Patel &amp; Dianna Roblero</div>
+  <div class="spotify-cover-accent"></div>
+</section>
+```
+
+## Act 1 — What Do Popular Genres Sound Like?
+
+::::: cr-section
+Not all music is created equal. Even genres defined by emotion have surprisingly high danceability. @cr-ridgeline
+
+::: {#cr-ridgeline}
+```{r}
+#| echo: false
+#| fig-width: 8
+#| fig-height: 6
+
+spotify_top6 |>
+  mutate(track_genre = str_to_title(track_genre)) |>
+  ggplot(aes(x = danceability, y = track_genre, fill = track_genre)) +
+  geom_density_ridges(alpha = 0.85, scale = 2, rel_min_height = 0.01, color = "white", linewidth = 0.4) +
+  scale_fill_manual(values = c(
+  "Pop-Film" = "#FF6B6B",
+  "K-Pop"    = "#FFD93D",
+  "Chill"    = "#4D96FF",
+  "Sad"      = "#C77DFF",
+  "Grunge"   = "#39FF14",
+  "Indian"   = "#00E5FF"
+)) +
+  labs(title = "How Danceable Are the Most Popular Genres?",
+       subtitle = "Danceability distribution across Spotify's top 6 genres by popularity",
+       x = "Danceability →", y = NULL,
+       caption = "Source: Spotify API via HuggingFace") +
+  theme_ridges() +
+  theme(legend.position = "none",
+        plot.background = element_rect(fill = "#0d1117", color = NA),
+        panel.background = element_rect(fill = "#0d1117", color = NA),
+        plot.title = element_text(color = "white", size = 18, face = "bold"),
+        plot.subtitle = element_text(color = "#aaaaaa", size = 11),
+        axis.text = element_text(color = "white", size = 11),
+        axis.title.x = element_text(color = "#aaaaaa", size = 10),
+        panel.grid = element_line(color = "#1a1a1a"))
+```
+:::
+
+A surprisingly high proportion of Chill and Sad tracks score high on danceability — genres you'd expect to be slow and somber. Even music made for melancholy moments is built to move. On Spotify in 2023, danceability seemed to cut across every mood. @cr-ridgeline
+
+But danceability alone doesn't tell the full story. Each genre has a distinct audio fingerprint. @cr-parallel
+
+::: {#cr-parallel}
+```{r}
+#| echo: false
+#| fig-width: 8
+#| fig-height: 6
+
+spotify_para = spotify_top6 |>
+  mutate(track_genre = str_to_title(track_genre)) |>
+  select(track_genre, danceability, energy, acousticness, valence, speechiness) |>
+  group_by(track_genre) |>
+  summarize(across(everything(), mean))
+
+ggparcoord(spotify_para, columns = 2:6, groupColumn = 1, scale = "uniminmax", alphaLines = 0.8) +
+  scale_color_manual(values = c("Pop-Film" = "#FF6B6B",
+  "K-Pop"    = "#FFD93D",
+  "Chill"    = "#4D96FF",
+  "Sad"      = "#C77DFF",
+  "Grunge"   = "#39FF14",
+  "Indian"   = "#00E5FF")) +
+  labs(title = "The Audio Fingerprint of the Most Popular Genres",
+       subtitle = "Average audio features across Spotify's top 6 genres",
+       x = NULL, y = NULL, color = "Genre",
+       caption = "Source: Spotify API via HuggingFace") +
+  theme_minimal() +
+  theme(plot.background = element_rect(fill = "#0d1117", color = NA),
+        panel.background = element_rect(fill = "#0d1117", color = NA),
+        plot.title = element_text(color = "white", size = 18, face = "bold"),
+        plot.subtitle = element_text(color = "#aaaaaa", size = 11),
+        axis.text = element_text(color = "white", size = 11),
+        legend.text = element_text(color = "white"),
+        legend.title = element_text(color = "white"),
+        panel.grid = element_line(color = "#2a2a2a"))
+```
+:::
+
+Chill has a split personality — high danceability but low energy and valence. Just engaging enough to keep you hooked, just calm enough to never make you turn it off. @cr-parallel
+:::::
+
+## Act 2 — What Makes a Hit?
+
+One would think that high danceability might make a song more popular — the more you vibe to a song, the more you want to keep listening.
+
+:::: cr-section
+Does being danceable actually make you popular? @cr-scatter
+
+Each bubble is one track. The further right it sits, the more danceable it is. The higher it sits, the more popular. @cr-scatter
+
+K-Pop dominates the top right corner — high danceability, high popularity, consistently. Most tracks hit a ceiling between 70 and 80 regardless of danceability. @cr-scatter
+
+The biggest outlier is a Chill track with low danceability but the highest popularity score of all. Proof that the formula isn't absolute. @cr-scatter
+
+::: {#cr-scatter}
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 8
+#| fig-height: 6
+##| out-width: "100%"
+
+scatter_data = spotify |>
+  filter(track_genre %in% top6_genres, popularity > 70)
+
+plot_ly(
+  scatter_data,
+  x = ~danceability,
+  y = ~popularity,
+  color = ~track_genre,
+  colors = c("pop-film" = "#FF6B6B", "k-pop" = "#FFD93D", "chill" = "#4D96FF",
+             "sad" = "#C77DFF", "grunge" = "#F4845F", "indian" = "#6BCB77"),
+  type = "scatter",
+  mode = "markers",
+  marker = list(size = 10, opacity = 0.8),
+  text = ~paste("Track:", track_name, "<br>Artist:", artists,
+                "<br>Genre:", track_genre, "<br>Popularity:", popularity,
+                "<br>Danceability:", round(danceability, 2),
+                "<br>Energy:", round(energy, 2),
+                "<br>Valence:", round(valence, 2)),
+  hoverinfo = "text"
+) |>
+  layout(
+    title = list(text = "Does Danceability Make You Popular?",
+                 font = list(color = "white", size = 18)),
+    xaxis = list(title = "Danceability →", color = "white", gridcolor = "#2a2a2a"),
+    yaxis = list(title = "Popularity →", color = "white", gridcolor = "#2a2a2a"),
+    paper_bgcolor = "#0d1117",
+    plot_bgcolor = "#0d1117",
+    legend = list(font = list(color = "white"), bgcolor = "#2a2a2a")
+  )
+```
+:::
+::::
+
+:::: cr-section
+So who are the artists behind the most popular tracks in 2023? @cr-wordcloud
+
+The bigger the name, the more high-popularity tracks that artist appears in. @cr-wordcloud
+
+Bad Bunny, Daddy Yankee, BTS, Calvin Harris — global names whose music travels without translation. @cr-wordcloud
+
+::: {#cr-wordcloud}
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 8
+#| fig-height: 6
+
+artist_counts = spotify |>
+  filter(popularity > 70) |>
+  separate_rows(artists, sep = ";") |>
+  mutate(artists = str_trim(artists)) |>
+  count(artists, sort = TRUE) |>
+  slice_head(n = 100)
+
+wordcloud(words = artist_counts$artists,
+          freq = artist_counts$n,
+          min.freq = 1,
+          max.words = 100,
+          random.order = FALSE,
+          colors = c("#FF6B6B", "#FFD93D", "#4D96FF", "#C77DFF", "#6BCB77", "#F4845F"),
+          bg = "#0d1117")
+```
+:::
+::::
+
+## Act 3 — Genre Empires Rise and Fall
+
+Which genres dominate as popularity increases? Not every genre that appears in deep cuts makes it to the top.
+
+:::: cr-section
+Some genres grow stronger as popularity rises — others fade out completely. @cr-stream
+
+::: {#cr-stream}
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 8
+#| fig-height: 6
+
+stream_genres = spotify %>%
+  filter(popularity > 70) %>%
+  count(track_genre, sort = TRUE) %>%
+  slice_head(n = 10) %>%
+  pull(track_genre)
+
+stream_data = spotify %>%
+  filter(popularity > 70) %>%
+  mutate(pop_band = case_when(
+    popularity <= 80 ~ "70-80",
+    popularity <= 90 ~ "80-90",
+    popularity <= 100 ~ "90-100"
+  )) %>%
+  mutate(pop_band = factor(pop_band, levels = c("70-80", "80-90", "90-100"))) %>%
+  filter(track_genre %in% stream_genres) %>%
+  mutate(track_genre = factor(track_genre, levels = stream_genres)) %>%
+  count(pop_band, track_genre, name = "songs") %>%
+  complete(pop_band, track_genre, fill = list(songs = 0)) %>%
+  group_by(pop_band) %>%
+  arrange(track_genre, .by_group = TRUE) %>%
+  mutate(
+    share = songs / sum(songs),
+    ymax = cumsum(share) - 0.5,
+    ymin = ymax - share
+  ) %>%
+  ungroup() %>%
+  mutate(tier_num = as.numeric(pop_band))
+
+ggplot(stream_data, aes(x = tier_num, ymin = ymin, ymax = ymax,
+                        fill = track_genre, group = track_genre)) +
+  geom_ribbon(color = "#0d1117", linewidth = 0.35, alpha = 0.96) +
+  geom_hline(yintercept = 0, color = "gray70", linewidth = 0.3) +
+  scale_x_continuous(
+  breaks = 1:3,
+  labels = c("70-80", "80-90", "90-100")
+) +
+  scale_y_continuous(labels = percent_format(accuracy = 1)) +
+  scale_fill_viridis_d(option = "turbo") +
+  labs(title = "Which Genres Climb the Spotify Popularity Ladder?",
+       subtitle = "Streams grow wider when a genre takes up more space in a higher popularity tier",
+       x = "Spotify popularity tier", y = "Centered genre share", fill = "Genre") +
+  plot_theme +
+  theme(axis.text.x = element_text(angle = 25, hjust = 1))
+```
+:::
+
+The genres that dominate deep cuts are not the same ones that dominate mega hits. Some genres climb — others disappear entirely as popularity rises. @cr-stream
+::::
+
+:::: cr-section
+Which popularity tiers belong to which genres? @cr-stacked
+
+As we move up the popularity ladder, the genre landscape shifts dramatically. Deep cuts are dominated by obscure genres spread thin. @cr-stacked
+
+But as we climb toward mega hits, specific genres start to claim territory. @cr-stacked
+
+The mega-hit tier looks nothing like the deep cuts tier — it's a completely different genre landscape. @cr-stacked
+
+::: {#cr-stacked}
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 8
+#| fig-height: 6
+#| 
+stacked_data = spotify %>%
+  filter(popularity > 70) %>%
+  mutate(pop_band = case_when(
+    popularity <= 80 ~ "70-80",
+    popularity <= 90 ~ "80-90",
+    popularity <= 100 ~ "90-100"
+  )) %>%
+  mutate(pop_band = factor(pop_band, levels = c("70-80", "80-90", "90-100"))) %>%
+  filter(track_genre %in% stack_genres) %>%
+  mutate(track_genre = factor(track_genre, levels = stack_genres)) %>%
+  count(pop_band, track_genre, name = "songs") %>%
+  complete(pop_band, track_genre, fill = list(songs = 0)) %>%
+  group_by(pop_band) %>%
+  mutate(share = songs / sum(songs)) %>%
+  ungroup()
+
+ggplot(stacked_data, aes(x = pop_band, y = share, fill = track_genre)) +
+  geom_col(color = "#0d1117", linewidth = 0.3, width = 0.78) +
+  scale_y_continuous(labels = percent_format()) +
+  scale_fill_viridis_d(option = "plasma") +
+  labs(
+    title = "Genre Mix Across Popularity Bands",
+    subtitle = "How genre composition shifts among hit tracks (popularity > 70)",
+    x = "Popularity band", y = "Percent of songs", fill = "Genre"
+  ) +
+  plot_theme
+```
+:::
+
+Not all genres scale equally. Some own the deep cuts but vanish at the top. Others barely show up in obscurity but dominate the mega hits. @cr-stacked
+::::
+
+:::: cr-section
+How fragmented is the mega-hit landscape today? @cr-treemap
+
+::: {#cr-treemap}
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 8
+#| fig-height: 6
+
+
+today_landscape = spotify %>%
+  filter(hit_level == "Mega hits (76-100)") %>%
+  count(track_genre, name = "songs") %>%
+  mutate(share = songs / sum(songs)) %>%
+  arrange(desc(songs)) %>%
+  slice_head(n = 25)
+
+ggplot(today_landscape, aes(area = songs, fill = share, label = track_genre)) +
+  geom_treemap(color = "#0d1117", size = 1.2) +
+  geom_treemap_text(color = "white", place = "center", grow = TRUE,
+                    reflow = TRUE, fontface = "bold") +
+  scale_fill_gradientn(
+    colors = c("#FF00FF", "#FF7F50", "#FFD966", "#40E0D0", "#FF69B4"),
+    labels = percent_format()
+  ) +
+  labs(title = "Mega-Hit Genre Landscape",
+       subtitle = "Based on tracks with Spotify popularity scores from 76 to 100",
+       fill = "Share of mega hits") +
+  plot_theme +
+  theme(axis.title = element_blank(), axis.text = element_blank(),
+        panel.grid = element_blank())
+```
+:::
+
+The mega-hit landscape is surprisingly fragmented. No single genre owns the top — popularity is spread across dozens of genres, each carving out its own slice. @cr-treemap
+::::
+
+## Act 4 — Do Hits Sound Different From Non-Hits?
+
+We compared the audio profiles of tracks scoring above and below 70 in popularity to see what sets the hits apart.
+
+:::: cr-section
+We've looked at genre, danceability, energy, and artist fame. But here's the question that ties it all together — what does a popular song actually sound like compared to one that didn't make the cut? @cr-radar
+
+::: {#cr-radar}
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 8
+#| fig-height: 6
+
+
+radar_data = spotify %>%
+  mutate(profile = if_else(popularity >= 70, "Popular (70+)", "Not Popular (<70)")) %>%
+  group_by(profile) %>%
+  summarise(
+    Danceability = mean(danceability),
+    Energy = mean(energy),
+    Valence = mean(valence),
+    Acousticness = mean(acousticness),
+    Speechiness = mean(speechiness),
+    Instrumentalness = mean(instrumentalness),
+    .groups = "drop"
+  )
+
+radar_ready = radar_data %>% column_to_rownames("profile")
+radar_ready = rbind(rep(1, ncol(radar_ready)), rep(0, ncol(radar_ready)), radar_ready)
+radar_cols = c("#1DB954", "#FF2D78")
+
+old_par = par(bg = "#0d1117", col.axis = "white", col.lab = "white",
+              col.main = "white", fg = "white", mar = c(1, 1, 2, 1))
+radarchart(radar_ready, axistype = 1, pcol = radar_cols,
+           pfcol = alpha(radar_cols, 0.2), plwd = 3, plty = 1,
+           cglcol = "gray35", cglty = 1, axislabcol = "gray85",
+           caxislabels = c("0", ".25", ".50", ".75", "1"), vlcex = 1,
+           title = "What Does a Popular Song Sound Like?")
+legend("topright", legend = radar_data$profile, bty = "n", pch = 20,
+       col = radar_cols, text.col = "white", cex = 1)
+par(old_par)
+```
+:::
+
+Here's the uncomfortable truth. When you compare the average audio profile of a popular song to a non-popular one, they look almost the same. Danceability is slightly higher for hits. Instrumentalness is slightly lower — popular songs tend to have more vocals. But the difference is razor thin. @cr-radar
+
+Audio features alone don't make a hit. Something else does — and the data can't tell us what. @cr-radar
+::::
+
+:::: cr-section
+Which audio features actually correlate with popularity? @cr-heatmap
+
+::: {#cr-heatmap}
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 8
+#| fig-height: 6
+
+
+audio_features = c("danceability", "energy", "loudness", "speechiness", "acousticness",
+                   "instrumentalness", "liveness", "valence", "tempo", "duration_min")
+
+cor_data = spotify %>%
+  select(popularity, all_of(audio_features)) %>%
+  summarise(across(all_of(audio_features), ~ cor(.x, popularity, use = "complete.obs"))) %>%
+  pivot_longer(everything(), names_to = "feature", values_to = "correlation") %>%
+  mutate(feature = str_replace_all(feature, "_", " "))
+
+ggplot(cor_data, aes(x = "Popularity", y = reorder(feature, correlation), fill = correlation)) +
+  geom_tile(color = "#0d1117", linewidth = 1.2) +
+  geom_text(aes(label = round(correlation, 3)), color = "white", fontface = "bold", size = 5) +
+  scale_fill_gradient2(low = "#40E0D0", mid = "#FFD966", high = "#FF00FF", midpoint = 0) +
+  labs(title = "Which Audio Features Connect Most With Popularity?",
+       subtitle = "Brighter colors show whether each feature has a positive or negative relationship with popularity",
+       x = NULL, y = "Audio Feature", fill = "Correlation") +
+  plot_theme +
+  theme(axis.text.x = element_blank(), panel.grid = element_blank())
+```
+:::
+
+Loudness and danceability have the strongest positive correlation with popularity out of all the audio features. Acousticness and instrumentalness drag it down. Quiet, acoustic music struggles to break through. @cr-heatmap
+::::
+
+:::: cr-section
+Are mega hits getting shorter? @cr-histogram
+
+::: {#cr-histogram}
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 8
+#| fig-height: 6
+
+
+duration_data = spotify %>%
+  filter(duration_min <= quantile(duration_min, 0.99)) %>%
+  mutate(hit_group = if_else(popularity >= 76, "Mega hits (76-100)", "Other tracks"))
+
+ggplot(duration_data, aes(x = duration_min, fill = hit_group)) +
+  geom_histogram(position = "identity", alpha = 0.65, bins = 45, color = "white") +
+  geom_vline(
+    data = duration_data %>% group_by(hit_group) %>% summarise(avg_duration = mean(duration_min)),
+    aes(xintercept = avg_duration, color = hit_group),
+    linewidth = 1.3, linetype = "dashed"
+  ) +
+  scale_fill_manual(values = c("Mega hits (76-100)" = "#FF006E", "Other tracks" = "#3A86FF")) +
+  scale_color_manual(values = c("Mega hits (76-100)" = "#B0004B", "Other tracks" = "#064789")) +
+  labs(title = "Are Mega Hits Shorter Than Other Songs?",
+       subtitle = "Dashed lines show the average duration for each group",
+       x = "Track duration in minutes", y = "Number of songs",
+       fill = "Track group", color = "Average duration") +
+  plot_theme
+```
+:::
+
+Mega hits are slightly shorter on average than other tracks. In a world of shrinking attention spans, brevity is rewarded. @cr-histogram
+::::
+
+:::: cr-section
+And who dominates the mega-hit space? @cr-barplot
+
+::: {#cr-barplot}
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 8
+#| fig-height: 6
+
+
+top_artists = spotify %>%
+  filter(popularity >= 76) %>%
+  separate_rows(artists, sep = ";") %>%
+  mutate(artists = str_trim(artists)) %>%
+  count(artists, name = "mega_hit_songs") %>%
+  arrange(desc(mega_hit_songs)) %>%
+  slice_head(n = 10)
+
+ggplot(top_artists, aes(x = reorder(artists, mega_hit_songs), y = mega_hit_songs, fill = artists)) +
+  geom_col(width = 0.75) +
+  geom_text(aes(label = mega_hit_songs), hjust = -0.25, fontface = "bold", size = 4, color = "white") +
+  coord_flip() +
+  scale_fill_manual(values = c("#FF00FF", "#FF7F50", "#FFD966", "#40E0D0", "#FF69B4",
+                               "#C77DFF", "#F9C74F", "#90BE6D", "#4D96FF", "#FFB5A7")) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
+  labs(title = "Who Dominates Spotify's Mega-Hits?",
+       subtitle = "Top artists ranked by the number of tracks scoring 76-100 in popularity",
+       x = "Artist", y = "Number of Mega-Hit Songs", fill = "Artist") +
+  plot_theme +
+  theme(legend.position = "none")
+```
+:::
+
+The artists dominating mega hits are global names — spanning Latin, K-Pop, and electronic genres. There is no single sound at the top, but there is a single type of reach: planetary. @cr-barplot
+::::
+
+## Conclusion
+
+In 2023, Spotify's most popular songs spanned genres, languages, moods, and tempos. K-Pop dominated the high danceability corner. Latin artists ruled the artist charts. Chill and Sad music proved that even somber sounds can move people. And yet — when you look at the raw audio features, popular songs and non-popular songs are nearly identical.
+
+Popularity on Spotify isn't just about how a song sounds. It's about who made it, where they're from, how many people already know them, and whether the moment was right. The data can show us patterns. But it can't explain the magic.
+
+*Data: [Spotify Tracks Dataset via HuggingFace](https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset)*\
+*Analysis by Diya Patel & Dianna Roblero*
+
+:::: cr-section
+One last track before the music stops. @cr-finale
+
+::: {#cr-finale}
+```{=html}
+<section class="spotify-finale transition-graph">
+  <h2 class="spotify-finale-title">Thank <span>You</span></h2>
+  <img class="spotify-finale-image" src="spotify-cat.JPG" alt="White cat wearing headphones and sunglasses">
+  <p class="spotify-finale-quote">"Music for every moment." <strong>— Spotify's official motto</strong></p>
+</section>
+```
+:::
+
+Thank you for listening!@cr-finale
+::::
